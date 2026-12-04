@@ -130,13 +130,22 @@
       </section>
 
       <section id="ring-explainer" class="ring-explainer" aria-labelledby="ring-explainer-title">
-        <div class="ring-explainer-heading"><span class="section-number">THE CLOCK, STEP BY STEP</span><h2 id="ring-explainer-title">Why does three on the 7 clock visit every nonzero stone and while 3 on the 9 clock drains early?</h2><p>Follow walker 3 on both rings. Its stride is 3 because it starts at stone 3. Tick 1 records the first landing at home; each later hop adds 3 and wraps around the ring. The small T labels show landing ticks; dim stones were skipped.</p></div>
+        <div class="ring-explainer-heading"><span class="section-number">THE CLOCK, STEP BY STEP</span><h2 id="ring-explainer-title">Why does three on the 7 clock visit every nonzero stone, while three on the 9 clock drains early?</h2><p>Follow walker 3 on both rings. Its stride is 3 because it starts at stone 3. Tick 1 records the first landing at home; each later hop adds 3 and wraps around the ring. The small T labels show landing ticks; dim stones were skipped.</p></div>
         <div class="ring-rule"><strong>THE HOP RULE</strong><span>Each hop adds 3 and wraps around the ring. A ghost drains only when it <em>lands</em> on 0; passing 0 on the way does not count.</span></div>
         <div class="ring-example-grid">
           <article class="ring-example-card prime-example"><span class="section-number">PRIME CLOCK</span><h3>7 stones</h3><div id="ring-example-7" class="example-ring" role="img" aria-label="Walker 3 visits 3, 6, 2, 5, 1, 4, then drains at 0 on tick 7"></div><p class="ring-example-status">Every nonzero stone is visited before the drain.</p><p class="ring-example-path"><strong>LANDING ORDER</strong> 3 → 6 → 2 → 5 → 1 → 4 → <em>0</em></p></article>
           <article class="ring-example-card composite-example"><span class="section-number">COMPOSITE CLOCK</span><h3>9 stones</h3><div id="ring-example-9" class="example-ring" role="img" aria-label="Walker 3 visits 3 and 6, then drains at 0 on tick 3, skipping the other nonzero stones"></div><p class="ring-example-status">The ghost reaches 0 early and skips six stones.</p><p class="ring-example-path"><strong>LANDING ORDER</strong> 3 → 6 → <em>0</em></p></article>
         </div>
-        <div class="ring-example-explanation"><p><strong>On 7,</strong> 3 and 7 share no factor, so adding 3 keeps finding a new stone. Walker 3 visits all six nonzero stones before landing on 0 at tick 7. Every nonzero stride does this on a prime ring.</p><p><strong>On 9,</strong> 3 and 9 share a factor. The path closes after 3 → 6 → 0, so the ghost drains at tick 3 without visiting the other six nonzero stones. That early drain reveals that 9 is composite.</p></div>
+        <div class="ring-discovery" aria-labelledby="ring-discovery-title">
+          <span class="section-number">THE DISCOVERY</span>
+          <h3 id="ring-discovery-title">The answer lies in shared factors.</h3>
+          <div class="ring-discovery-comparison">
+            <p><strong>On 7,</strong> 3 shares no factor greater than 1 with the clock. Each landing is new: the ghost visits all six nonzero stones before it reaches 0 on tick 7.</p>
+            <p><strong>On 9,</strong> 3 is a factor of the clock. The ghost lands on 3, then 6, then 0 on tick 3. It drains while six nonzero stones are still unvisited.</p>
+          </div>
+          <p class="ring-discovery-rule">The first drain happens after <strong>clock size ÷ greatest common divisor of clock size and stride</strong> landings. For 7 and 3, that is 7 ÷ 1 = 7; for 9 and 3, it is 9 ÷ 3 = 3.</p>
+          <p class="ring-discovery-takeaway">That is the prime test this clock illustrates: <strong>on a prime clock, every nonzero stride visits every nonzero stone before draining.</strong> A composite clock has at least one stride that shares a factor with it and drains early.</p>
+        </div>
       </section>
     </main>
     <footer><span>PRIME CLOCK / WALKER PATHS</span><span>0 IS THE DRAIN · N WRAPS TO 0</span></footer>

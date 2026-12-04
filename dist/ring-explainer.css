@@ -30,9 +30,16 @@
 .composite-example .ring-example-path{border-color:#65563e;background:#241f1b}
 .ring-example-path strong{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em}
 .ring-example-path em{font-style:normal;color:var(--coral);font-weight:700}
-.ring-example-explanation{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
-.ring-example-explanation p{margin:0;color:#cad9ce;font-size:.98rem}
-.ring-example-explanation strong{color:var(--mint)}
-.ring-example-explanation p:last-child strong{color:var(--gold)}
-@media(max-width:750px){.ring-example-grid,.ring-example-explanation{grid-template-columns:1fr}.ring-rule{display:block}.ring-rule strong{display:block;margin-bottom:6px}}
+.ring-discovery{margin-top:22px;padding:24px;border:1px solid #71916e;border-radius:13px;background:linear-gradient(135deg,#20372f,#182b2b)}
+.ring-discovery h3{margin:6px 0 18px;font-size:clamp(1.45rem,2.5vw,2rem);letter-spacing:-.03em}
+.ring-discovery-comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ring-discovery-comparison p{margin:0;padding:16px;border:1px solid #4d7256;border-radius:9px;background:#172b26;color:#d7e5d8;line-height:1.55}
+.ring-discovery-comparison p:last-child{border-color:#846e4c;background:#292a24}
+.ring-discovery-comparison strong{color:var(--mint)}
+.ring-discovery-comparison p:last-child strong{color:var(--gold)}
+.ring-discovery-rule{margin:18px 0 0;color:#c9d8ce;line-height:1.6}
+.ring-discovery-rule strong{color:#f1e3ac}
+.ring-discovery-takeaway{margin:18px 0 0;padding-top:18px;border-top:1px solid #54715b;color:#e0eee0;font-size:1.08rem;line-height:1.6}
+.ring-discovery-takeaway strong{color:var(--mint)}
+@media(max-width:750px){.ring-example-grid,.ring-discovery-comparison{grid-template-columns:1fr}.ring-rule{display:block}.ring-rule strong{display:block;margin-bottom:6px}}
 @media(max-width:500px){.ring-explainer{padding:17px}.ring-example-card{padding:15px}.example-ring{width:min(100%,300px)}.example-stone{width:42px;height:42px}.example-ring-center span{font-size:.55rem}.example-ring-center strong{font-size:1.65rem}.example-ring-center small{font-size:.65rem}}
