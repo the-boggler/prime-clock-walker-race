@@ -1,4 +1,5 @@
 import { parseProofNumber } from './proof-math.js';
+import { clearFreeRace, setFreeRace } from './free-race.js';
 
 const form = document.getElementById('free-comparison-form');
 const inputs = [document.getElementById('free-number-a'), document.getElementById('free-number-b')];
@@ -81,6 +82,7 @@ async function runComparison() {
     try {
       values.push(parseProofNumber(inputs[index].value));
     } catch (problem) {
+      clearFreeRace();
       cancelActive?.();
       cancelActive = null;
       generation++;
@@ -98,6 +100,7 @@ async function runComparison() {
     input.removeAttribute('aria-invalid');
     input.value = values[index].toString();
   });
+  setFreeRace(values);
   cancelActive?.();
   cancelActive = null;
   const currentGeneration = ++generation;

@@ -46,16 +46,22 @@
 
       <section id="free-comparison" class="free-comparison" aria-labelledby="free-comparison-title">
         <div class="free-comparison-heading"><span class="section-number">EXPLORE BEYOND THE DRAWN CLOCKS</span><h2 id="free-comparison-title">Pick any two numbers.</h2><p>Compare their first returns to zero. A composite's earliest drain tick reveals its smallest prime factor. If no walker drains through tick ⌊√N⌋, the number is prime and all walkers first return at tick N.</p></div>
-        <div class="free-comparison-notes"><div><strong>What this is good for</strong><p>Use the small animated race above to see why an early return proves a factor. Compare larger numbers without drawing every path. Tick counts depend on the numbers you choose: a small prime can drain before a composite with a larger smallest factor.</p></div><div><strong>Large-number limits</strong><p>Drawing a walker for every stone of a huge number could slow or freeze a browser. This test analyzes at most 300 digits per number, off the main page, for about 2 seconds each. It may stop without an answer; a probable result is not proof and should not be used to choose cryptographic primes.</p></div></div>
+        <div class="free-comparison-notes"><div><strong>What this is good for</strong><p>Pick any pair to compare first drains. If both clocks have 150 stones or fewer, their ladders appear and the race runs. Tick counts depend on the numbers you choose: a small prime can drain before a composite with a larger smallest factor.</p></div><div><strong>Large-number limits</strong><p>Drawing a walker for every stone of a huge number could slow or freeze a browser. Above 150 stones, this section computes without drawing. It analyzes at most 300 digits per number, off the main page, for about 2 seconds each. It may stop without an answer; a probable result is not proof and should not be used to choose cryptographic primes.</p></div></div>
         <form id="free-comparison-form" class="free-comparison-form" novalidate>
           <label for="free-number-a">NUMBER A<input id="free-number-a" type="text" inputmode="numeric" autocomplete="off" maxlength="300" value="97" aria-describedby="free-comparison-help free-comparison-error"></label>
           <label for="free-number-b">NUMBER B<input id="free-number-b" type="text" inputmode="numeric" autocomplete="off" maxlength="300" value="143" aria-describedby="free-comparison-help free-comparison-error"></label>
           <button class="primary-button" type="submit">Analyze both</button>
-          <p id="free-comparison-help">Whole numbers from 2 upward, up to 300 digits. Hard cases may stop without a verdict.</p>
+          <p id="free-comparison-help">Whole numbers from 2 upward, up to 300 digits. Both at most 150: ladders and race. Larger: computation only.</p>
           <p id="free-comparison-error" role="alert" hidden></p>
         </form>
         <div id="free-comparison-results" class="free-comparison-results" aria-live="polite"></div>
         <p id="free-comparison-summary" class="free-comparison-summary" aria-live="polite"></p>
+        <div id="free-race" class="free-race" hidden>
+          <div class="free-race-head"><div><span class="section-number">YOUR TWO CLOCKS IN MOTION</span><h3>Watch the first drain on each ladder.</h3><p>Both clocks share a tick. Each stops when its first walker reaches zero. Tap a rung or enter a walker number to follow one ghost.</p></div><p id="free-race-status" class="free-race-status" aria-live="polite"></p></div>
+          <div id="free-race-grid" class="free-race-grid" aria-label="Two chosen number ladders"></div>
+          <div class="control-bar free-race-controls"><div class="transport"><button id="free-race-start" class="primary-button" type="button">Start</button><button id="free-race-pause" type="button">Pause</button><button id="free-race-step" type="button">Single step</button><button id="free-race-restart" type="button">Restart</button></div><label class="speed-control" for="free-race-duration">TIME / TICK <select id="free-race-duration" aria-label="Chosen pair time per tick"><option value="1">Instant result</option><option value="50">50 ms</option><option value="120" selected>120 ms</option><option value="500">500 ms</option><option value="1000">1 second</option></select></label></div>
+        </div>
+        <p id="free-race-fallback" class="free-race-fallback" hidden></p>
       </section>
 
       <div class="single-heading"><span class="section-number">EXPLORE ANY CLOCK</span><h2>Choose your own number.</h2><p>The single-clock view below keeps its own controls, histories, and exact large-number inspection.</p></div>
