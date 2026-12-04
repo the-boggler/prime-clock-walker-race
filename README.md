@@ -1,16 +1,14 @@
-# Prime Clock: Walker Paths and Proof Ticks
+# Prime Clock: Walker Paths
 
 A standalone static experiment in modular arithmetic. Every nonzero stone gets a walker whose stride equals its home number. Its dim ghost begins at that home stone. Tick 1 records its home stone as the first landing, and later ticks move it by its stride. Landing on zero drains it.
 
 ## Run locally
 
 ```sh
-python3 -m http.server 8765 --directory dist
+npm run dev
 ```
 
-Open `http://localhost:8765`. The site has no build step.
-
-The **Proof Ticks** mode is at `http://localhost:8765/proof-ticks.html`. It computes the exact clock proof threshold `⌊√N⌋` with `BigInt` for inputs of up to 300 digits. A bounded worker tries small factors, a deterministic 64-bit Miller–Rabin screen or 32 randomized rounds for larger numbers, and a bounded Pollard rho factor search after a composite witness. Results distinguish an exact first drain, a known drain that may not be first, proven primality, proven compositeness without a factor, probable primality, and timeout. The clock pace changes only the displayed duration. The 2 or 10 second compute budget ends difficult searches without claiming a verdict.
+Open `http://localhost:8765` in your browser. Stop the server with Ctrl+C. The site has no build step or install step beyond Node.js.
 
 ## Test
 
