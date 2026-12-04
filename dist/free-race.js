@@ -176,7 +176,7 @@ export function clearFreeRace() {
 export function setFreeRace(values) {
   clearFreeRace();
   if (!canAnimatePair(values)) {
-    fallback.textContent = `These clocks are too large to draw safely. Ladders and animation are limited to ${FREE_RACE_LIMIT} stones on each clock; the results above are analyzed without illustrating every walker.`;
+    fallback.textContent = `Checking both numbers before showing one watched ghost per clock. Full ladders still stop at ${FREE_RACE_LIMIT} stones.`;
     fallback.hidden = false;
     return;
   }

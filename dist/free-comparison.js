@@ -1,5 +1,7 @@
 import { parseProofNumber } from './proof-math.js';
 import { clearFreeRace, setFreeRace } from './free-race.js';
+import { clearGhostComparison, setGhostComparison } from './free-ghost.js';
+import { canAnimatePair } from './free-race-logic.js';
 
 const form = document.getElementById('free-comparison-form');
 const inputs = [document.getElementById('free-number-a'), document.getElementById('free-number-b')];
@@ -83,6 +85,7 @@ async function runComparison() {
       values.push(parseProofNumber(inputs[index].value));
     } catch (problem) {
       clearFreeRace();
+      clearGhostComparison();
       cancelActive?.();
       cancelActive = null;
       generation++;
@@ -100,6 +103,7 @@ async function runComparison() {
     input.removeAttribute('aria-invalid');
     input.value = values[index].toString();
   });
+  clearGhostComparison();
   setFreeRace(values);
   cancelActive?.();
   cancelActive = null;
@@ -130,6 +134,7 @@ async function runComparison() {
   } else {
     summary.textContent = 'An exact comparison needs both first drain ticks. At least one remains unknown within the time limit.';
   }
+  if (!canAnimatePair(values)) setGhostComparison(values, analyses);
 }
 
 form.addEventListener('submit', (event) => {
