@@ -5,6 +5,12 @@
 .ring-rule strong{flex:none;color:var(--mint);font-family:'DM Mono',monospace;font-size:.85rem;letter-spacing:.08em}
 .ring-rule span{font-size:.95rem;line-height:1.5}
 .ring-rule em{font-style:normal;color:var(--mint);font-weight:700}
+.ring-playback{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin:0 0 17px}
+.ring-playback button{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border:1px solid var(--gold);border-radius:8px;background:#55452c;color:#fff1be;font-weight:700}
+.ring-playback button:hover{background:#695335}
+.ring-playback button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ring-play-icon{width:18px;font-size:1rem;text-align:center}
+#ring-playback-status{color:#d4decf;font-size:.9rem}
 .ring-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .ring-example-card{min-width:0;padding:20px;border:1px solid #688754;border-radius:13px;background:#1b302b}
 .ring-example-card.composite-example{border-color:#97734e;background:#302a24}
@@ -26,6 +32,11 @@
 .example-stone.drain{border:2px solid var(--coral);background:#5a322e;color:#ffe1d9}
 .example-stone.visited{border:2px solid #fff0b4;background:var(--gold);color:#241b10;box-shadow:0 0 0 4px #f5d27435,0 4px 10px #0008}
 .example-stone.drain.visited{border-color:var(--coral);box-shadow:0 0 0 4px #ff8c7240,0 4px 10px #0008}
+.ring-animating .example-stone.visited:not(.journey-lit){border-color:#536266;background:#1d292b;color:#82938c;box-shadow:none}
+.ring-animating .example-stone.drain.visited:not(.journey-lit){border-color:var(--coral);background:#5a322e;color:#ffe1d9}
+.example-stone.current-landing{z-index:3;box-shadow:0 0 0 5px #fff7d1,0 0 22px #f5d274a0}
+.example-journey-ghost{position:absolute;z-index:4;transform:translate(-50%,-50%);width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);border-radius:50%;background:#fff5cc;color:#30230c;box-shadow:0 0 0 4px #f5d27455,0 5px 12px #0009;font-family:'DM Mono',monospace;font-size:.78rem;font-weight:700;pointer-events:none;transition:left .62s ease,top .62s ease,transform .28s,opacity .28s}
+.example-journey-ghost.draining{transform:translate(-50%,-50%) scale(.12);opacity:0;transition:left .62s ease,top .62s ease,transform .28s ease,opacity .28s ease}
 .example-wrap-label{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:3px 6px;border:1px solid #a88245;border-radius:4px;background:#302a24;color:var(--gold);font-family:'DM Mono',monospace;font-size:.61rem;line-height:1;white-space:nowrap}
 .ring-example-status{margin:5px 0 12px;color:var(--mint);font-size:1rem;font-weight:700;text-align:center}
 .composite-example .ring-example-status{color:var(--gold)}
