@@ -69,6 +69,13 @@ export function activeCount(race) {
   return race.walkers.reduce((count, walker) => count + (walker.drainTick === null ? 1 : 0), 0);
 }
 
+export function walkerVisualPosition(race, stride) {
+  const walker = race.walkers[stride - 1];
+  if (!walker) throw new RangeError('Choose a walker on this clock.');
+  if (walker.drainTick !== null) return 0;
+  return race.tick === 0 ? walker.stride : walker.position;
+}
+
 export function primeEvidenceReached(race) {
   const threshold = Math.floor(Math.sqrt(race.n));
   return race.tick >= threshold && (race.firstDrain === null || race.firstDrain.tick > threshold);

@@ -30,7 +30,7 @@
       </section>
 
       <section id="comparison" class="comparison-section" aria-labelledby="comparison-title">
-        <div class="comparison-heading"><div><span class="section-number">TWO CLOCKS / ONE TICK</span><h2 id="comparison-title">Which clock waits longer for zero?</h2><p>Start with prime 97 and composite 143, or choose a pair below. Both advance together. The composite freezes at its first drain while the prime keeps moving until its first return. The drain percentage counts walkers, not probability.</p></div><span class="comparison-swipe">SWIPE TO COMPARE ON PHONE</span></div>
+        <div class="comparison-heading"><div><span class="section-number">TWO CLOCKS / ONE TICK</span><h2 id="comparison-title">Which clock waits longer for zero?</h2><p>Start with prime 97 and composite 143, or choose a pair below. Both advance together. Each ladder follows its watched ghost; the composite freezes at its first drain while the prime keeps moving until its first return. The drain percentage counts walkers, not probability.</p></div><span class="comparison-swipe">SWIPE TO COMPARE ON PHONE</span></div>
         <form id="compare-pair-form" class="compare-pair-form">
           <div class="compare-pair-intro"><span class="section-number">BUILD YOUR OWN RACE</span><strong>Pick a prime and a composite.</strong><p>Choose clocks up to 150 stones. The composite choices drain before your prime, so you can watch the difference.</p></div>
           <label for="compare-prime">PRIME CLOCK<select id="compare-prime" aria-label="Pick a prime number"></select></label>
@@ -95,7 +95,7 @@
         <div class="workspace">
           <div class="clock-panel">
             <div class="panel-heading"><div><span class="section-number">01 / THE CLOCK</span><h2>All paths in motion</h2></div><div class="view-switch" aria-label="Clock view"><button id="ladder-button" type="button" aria-pressed="true">Ladder</button><button id="ring-button" type="button" aria-pressed="false">Ring</button></div></div>
-            <p id="clock-hint" class="clock-hint">Tap any home stone to inspect its walker.</p>
+            <p id="clock-hint" class="clock-hint">The ladder follows the watched ghost. Tap a home stone to watch another walker.</p>
             <div id="ladder-view" class="ladder-view">
               <div id="ladder-steps" class="ladder-steps" aria-label="Numbered stones in a vertical scrolling ladder"></div>
               <div class="drain-board"><div class="drain-head"><span class="drain-glyph">0</span><span>THE DRAIN<small>LANDED ON ZERO</small></span></div><div id="drain-total" class="drain-total" aria-live="polite">0 / 6 arrived</div><div id="drain-list" class="drain-list">No walkers have landed here yet.</div></div>
@@ -130,7 +130,7 @@
       </section>
 
       <section id="ring-explainer" class="ring-explainer" aria-labelledby="ring-explainer-title">
-        <div class="ring-explainer-heading"><span class="section-number">THE CLOCK, STEP BY STEP</span><h2 id="ring-explainer-title">Why 7 visits every nonzero stone and 9 drains early.</h2><p>Follow walker 3 on both rings. Its stride is 3 because it starts at stone 3. Tick 1 records the first landing at home; each later hop adds 3 and wraps around the ring. The small T labels show landing ticks; dim stones were skipped.</p></div>
+        <div class="ring-explainer-heading"><span class="section-number">THE CLOCK, STEP BY STEP</span><h2 id="ring-explainer-title">Why does three on the 7 clock visit every nonzero stone and while 3 on the 9 clock drains early?</h2><p>Follow walker 3 on both rings. Its stride is 3 because it starts at stone 3. Tick 1 records the first landing at home; each later hop adds 3 and wraps around the ring. The small T labels show landing ticks; dim stones were skipped.</p></div>
         <div class="ring-rule"><strong>THE HOP RULE</strong><span>Each hop adds 3 and wraps around the ring. A ghost drains only when it <em>lands</em> on 0; passing 0 on the way does not count.</span></div>
         <div class="ring-example-grid">
           <article class="ring-example-card prime-example"><span class="section-number">PRIME CLOCK</span><h3>7 stones</h3><div id="ring-example-7" class="example-ring" role="img" aria-label="Walker 3 visits 3, 6, 2, 5, 1, 4, then drains at 0 on tick 7"></div><p class="ring-example-status">Every nonzero stone is visited before the drain.</p><p class="ring-example-path"><strong>LANDING ORDER</strong> 3 → 6 → 2 → 5 → 1 → 4 → <em>0</em></p></article>

@@ -23,6 +23,7 @@ npm test
 The full animation supports `2 ≤ N ≤ 100`. Larger exact integers open a single-stride inspection view. Arithmetic there uses `BigInt`, with return tick `N ÷ gcd(N, stride)` and at most 24 stepped landings. One inspected stride is not used as a primality verdict.
 
 The vertical ladder is the default view. The walkers panel contains a horizontal, swipeable history for every walker, with page buttons and a direct picker.
+Each ladder highlights only the watched walker's current rung and scrolls to follow it, including when that walker reaches the drain. Other ghosts remain visible but subdued.
 
 The comparison starts with prime 97 beside composite 143 and lets visitors pick another prime and composite pair. Available pairs ensure the composite's first drain comes before the prime's. Synchronized, scrollable ladders show drain boards and early-return evidence. The first drain ticks for the starting pair are 97 and 11 respectively. At tick 11, the composite ladder freezes on its proof while the prime ladder continues to tick 97. The comparison ladder permits up to 150 stones; the customizable ring stays limited to 100. The drain percentage is the share of walkers that have landed on zero, not a probability of primality.
 

@@ -1,4 +1,4 @@
-import { primeEvidenceReached } from './logic.js';
+import { primeEvidenceReached, walkerVisualPosition } from './logic.js';
 import { COMPARISON_CLOCKS, COMPARISON_LADDER_LIMIT, createComparison, stepComparison, comparisonTick, comparisonMovingCount, firstDrainTick, isPrimeClock, isDemonstrationPair } from './compare-logic.js';
 
 const $ = (id) => document.getElementById(id);
@@ -63,7 +63,6 @@ function buildCards() {
       selected[index] = stride;
       watchInput.value = String(stride);
       renderCard(index);
-      revealWatchedWalker(index);
     });
     watchInput.addEventListener('input', () => {
       watchInput.removeAttribute('aria-invalid');
@@ -77,8 +76,7 @@ function buildCards() {
 
 function revealWatchedWalker(index) {
   const race = races[index];
-  const walker = race.walkers[selected[index] - 1];
-  const rungNumber = walker.drainTick === null ? (race.tick === 0 ? walker.stride : walker.position) : 0;
+  const rungNumber = walkerVisualPosition(race, selected[index]);
   const { ladder } = cards[index];
   const rung = ladder.querySelector(`[data-rung="${rungNumber}"]`);
   if (!rung) return;
@@ -88,6 +86,8 @@ function revealWatchedWalker(index) {
 function renderCard(index) {
   const race = races[index];
   const ui = cards[index];
+  const watchedPosition = walkerVisualPosition(race, selected[index]);
+  const watchedIsActive = race.walkers[selected[index] - 1].drainTick === null;
   ui.card.classList.toggle('frozen', race.firstDrain !== null && race.firstDrain.tick < race.n);
   const buckets = new Map();
   for (const walker of race.walkers) {
@@ -99,11 +99,13 @@ function renderCard(index) {
   for (const rung of ui.ladder.children) {
     const number = Number(rung.dataset.rung);
     const occupants = buckets.get(number) || [];
+    const markers = number === 0 && !watchedIsActive ? [selected[index]] : occupants;
     rung.classList.toggle('zero', number === 0);
-    rung.classList.toggle('chosen', number === selected[index]);
-    rung.classList.toggle('lit', race.tick > 0 && occupants.length > 0);
-    rung.setAttribute('aria-label', number === 0 ? 'Stone 0, drain' : `Home stone ${number}, walker ${number}; ${occupants.length} undrained ghosts here${occupants.length ? `: ${occupants.join(', ')}` : ''}`);
-    rung.innerHTML = `<span class="compare-rung-number">${number}</span><span class="compare-rung-track">${occupants.map((stride) => `<span class="compare-ghost${race.tick === 0 ? ' dim' : ''}${stride === selected[index] ? ' selected' : ''}">${stride}</span>`).join('')}</span>`;
+    rung.classList.toggle('chosen', number === watchedPosition);
+    rung.classList.toggle('lit', race.tick > 0 && watchedIsActive && number === watchedPosition);
+    rung.setAttribute('aria-current', number === watchedPosition ? 'location' : 'false');
+    rung.setAttribute('aria-label', `${number === 0 ? 'Stone 0, drain' : `Home stone ${number}, walker ${number}; ${occupants.length} undrained ghosts here${occupants.length ? `: ${occupants.join(', ')}` : ''}`}${number === watchedPosition ? `; watched walker ${selected[index]} ${watchedIsActive ? 'is here' : 'drained here'}` : ''}`);
+    rung.innerHTML = `<span class="compare-rung-number">${number}</span><span class="compare-rung-track">${markers.map((stride) => `<span class="compare-ghost${race.tick === 0 ? ' dim' : ''}${stride === selected[index] ? ' selected' : ''}">${stride}</span>`).join('')}</span>`;
   }
   const drained = race.walkers.filter((walker) => walker.drainTick !== null);
   ui.localTick.textContent = String(race.tick);
@@ -143,6 +145,7 @@ function renderCard(index) {
   }
   const walker = race.walkers[selected[index] - 1];
   ui.history.innerHTML = `<strong>WALKER ${walker.stride} · HOP LENGTH ${walker.stride} · ${walker.landings.length} LANDINGS${walker.drainTick === null ? '' : ` · DRAIN TICK ${walker.drainTick}`}</strong><span>${walker.landings.length ? walker.landings.join(', ') : 'No landings yet. Its dim ghost is at home.'}</span>`;
+  revealWatchedWalker(index);
 }
 
 function render() {

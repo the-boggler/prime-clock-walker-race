@@ -25,3 +25,7 @@
 .history-navigation button{height:42px;padding:0 14px;border:1px solid var(--mint);border-radius:7px;background:var(--mint);color:#142115;font-size:.82rem;font-weight:700}
 .history-navigation input:focus-visible,.history-navigation button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .history-navigation .form-error{margin:8px 0 0;font-size:.75rem}
+.ladder-rung.watched-rung{background:#303c2e;box-shadow:inset 4px 0 0 var(--gold)}
+.ladder-rung.watched-rung .rung-track{border-top-color:var(--gold);background:#f5d2741d}
+.ladder-rung.zero-rung.watched-rung{background:#63392f}
+.ladder-rung .walker-light:not(.selected){opacity:.52}

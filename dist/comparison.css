@@ -21,6 +21,10 @@
 .compare-watch-error:empty{display:none}
 .compare-watch input:focus-visible,.compare-watch button:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 @media(max-width:700px){.comparison-stats{grid-template-columns:115px minmax(0,1fr)}.comparison-stats>div:last-child{grid-column:auto}.compare-watch{grid-template-columns:1fr}.compare-watch-entry{width:100%}.compare-watch input{flex:1}}
+.compare-rung.chosen{background:#303c2e;box-shadow:inset 4px 0 0 var(--gold)}
+.compare-rung.chosen .compare-rung-track{border-top-color:var(--gold);background:#f5d2741d}
+.compare-rung.zero.chosen{background:#63392f}
+.compare-rung .compare-ghost:not(.selected){opacity:.52}
 
 .compare-pair-form{display:grid;grid-template-columns:minmax(260px,1.4fr) minmax(145px,.65fr) minmax(220px,1fr) auto;align-items:end;gap:16px;margin:0 0 16px;padding:20px 22px;border:1px solid #5c765b;border-radius:13px;background:linear-gradient(110deg,#20332e,#142530)}
 .compare-pair-intro strong{display:block;margin:5px 0 3px;font-family:'Space Grotesk',sans-serif;font-size:1.35rem;letter-spacing:-.025em}

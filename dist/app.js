@@ -1,6 +1,6 @@
 import {
   FULL_RACE_LIMIT, INSPECTION_LANDING_LIMIT, MAX_CLOCK_DIGITS, parseWholeNumber,
-  exactReturnTick, landingAt, createRace, stepRace, activeCount,
+  exactReturnTick, landingAt, createRace, stepRace, activeCount, walkerVisualPosition,
   primeEvidenceReached
 } from './logic.js';
 
@@ -208,6 +208,8 @@ function buildLadder() {
 }
 
 function renderLadder() {
+  const watchedPosition = walkerVisualPosition(race, selectedStride);
+  const watchedIsActive = race.walkers[selectedStride - 1].drainTick === null;
   const buckets = new Map();
   for (const walker of race.walkers) {
     if (walker.drainTick !== null) continue;
@@ -219,15 +221,22 @@ function renderLadder() {
   for (const rung of els.ladderSteps.children) {
     const position = Number(rung.dataset.ladderStone);
     const occupants = buckets.get(position) || [];
+    const markers = position === 0 && !watchedIsActive ? [selectedStride] : occupants;
     const home = position > 0 ? race.walkers[position - 1] : null;
-    rung.classList.toggle('lit', race.tick > 0 && occupants.length > 0);
-    rung.classList.toggle('home-selected', position === selectedStride);
-    rung.classList.toggle('has-selected', occupants.includes(selectedStride));
+    rung.classList.toggle('lit', race.tick > 0 && watchedIsActive && position === watchedPosition);
+    rung.classList.toggle('watched-rung', position === watchedPosition);
+    rung.classList.toggle('has-selected', position === watchedPosition);
     rung.classList.toggle('zero-rung', position === 0);
+    rung.setAttribute('aria-current', position === watchedPosition ? 'location' : 'false');
     rung.setAttribute('aria-label', race.tick === 0 && position > 0
-      ? `Stone ${position}, dim home marker for walker ${position}; no landing counted yet`
-      : `Stone ${position}${position === 0 ? ', drain' : `, home of walker ${position}`}; ${occupants.length} active walker${occupants.length === 1 ? '' : 's'} here${occupants.length ? ': ' + occupants.join(', ') : ''}`);
-    rung.innerHTML = `<span class="rung-number">${position}</span><span class="rung-track"><span class="rung-lights">${occupants.map((stride) => `<span class="walker-light${race.tick === 0 ? ' ghost' : ''}${stride === selectedStride ? ' selected' : ''}">${stride}</span>`).join('')}</span></span>${home && race.n <= 9 ? `<span class="rung-history"><strong>W${position} · ${home.landings.length} landings${home.drainTick === null ? '' : ` · drain t${home.drainTick}`}</strong><span>${escapeHtml(historyText(home))}</span></span>` : ''}`;
+      ? `Stone ${position}, dim home marker for walker ${position}; no landing counted yet${position === watchedPosition ? '; watched ghost is here' : ''}`
+      : `Stone ${position}${position === 0 ? ', drain' : `, home of walker ${position}`}; ${occupants.length} active walker${occupants.length === 1 ? '' : 's'} here${occupants.length ? ': ' + occupants.join(', ') : ''}${position === watchedPosition ? `; watched walker ${selectedStride} ${watchedIsActive ? 'is here' : 'drained here'}` : ''}`);
+    rung.innerHTML = `<span class="rung-number">${position}</span><span class="rung-track"><span class="rung-lights">${markers.map((stride) => `<span class="walker-light${race.tick === 0 ? ' ghost' : ''}${stride === selectedStride ? ' selected' : ''}">${stride}</span>`).join('')}</span></span>${home && race.n <= 9 ? `<span class="rung-history"><strong>W${position} · ${home.landings.length} landings${home.drainTick === null ? '' : ` · drain t${home.drainTick}`}</strong><span>${escapeHtml(historyText(home))}</span></span>` : ''}`;
+  }
+  const watchedRung = els.ladderSteps.querySelector(`[data-ladder-stone="${watchedPosition}"]`);
+  if (watchedRung) {
+    els.ladderSteps.scrollTop += watchedRung.getBoundingClientRect().top - els.ladderSteps.getBoundingClientRect().top
+      - (els.ladderSteps.clientHeight - watchedRung.clientHeight) / 2;
   }
   const drained = race.walkers.filter((walker) => walker.drainTick !== null);
   els.drainTotal.textContent = `${drained.length} / ${race.n - 1} arrived`;
@@ -339,7 +348,7 @@ function renderRace() {
   els.active.innerHTML = `${active} <small>/ ${race.n - 1}</small>`;
   els.status.textContent = active === 0 ? 'All walkers drained' : running ? 'Walkers moving' : race.tick === 0 ? 'Ready to start' : 'Paused · walkers remain';
   els.hint.textContent = viewMode === 'ladder'
-    ? 'Each dim ghost starts on its own stone. Zero is at the foot; scroll upward and tap a rung to inspect its walker.'
+    ? 'The ladder follows the watched ghost. Tap a home stone or choose a walker to follow another path.'
     : race.n > 9 && window.innerWidth <= 700 ? 'Scroll the ring, tap a home stone, or use the roster below.' : 'Tap any home stone to inspect its walker.';
   renderReveal();
   if (viewMode === 'ladder') renderLadder(); else renderRing();

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   FULL_RACE_LIMIT, INSPECTION_LANDING_LIMIT, parseWholeNumber,
-  exactReturnTick, landingAt, createRace, stepRace, activeCount,
+  exactReturnTick, landingAt, createRace, stepRace, activeCount, walkerVisualPosition,
   primeEvidenceReached
 } from '../dist/logic.js';
 
@@ -17,6 +17,20 @@ test('all walkers make their first counted landing together on their home stones
   assert.equal(race.tick, 1);
   assert.ok(race.walkers.every((walker) => walker.position === walker.stride));
   assert.ok(race.walkers.every((walker) => walker.landings.length === 1 && walker.landings[0] === walker.stride));
+});
+
+test('watched walker moves from home through its landings to the drain', () => {
+  const race = createRace(9);
+  assert.equal(walkerVisualPosition(race, 3), 3);
+  stepRace(race);
+  assert.equal(walkerVisualPosition(race, 3), 3);
+  stepRace(race);
+  assert.equal(walkerVisualPosition(race, 3), 6);
+  stepRace(race);
+  assert.equal(walkerVisualPosition(race, 3), 0);
+  stepRace(race);
+  assert.equal(walkerVisualPosition(race, 3), 0);
+  assert.equal(walkerVisualPosition(race, 2), 8);
 });
 
 test('7: all walkers return on tick 7 and walker 3 has the requested path', () => {
