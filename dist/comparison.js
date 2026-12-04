@@ -28,18 +28,20 @@ function buildCards() {
     const card = document.createElement('article');
     card.className = `compare-card${index === 0 ? ' prime-card' : ''}`;
     card.setAttribute('aria-label', `${n} stone comparison clock`);
-    card.innerHTML = `<div class="compare-card-head"><span>${index === 0 ? 'LEFT / PRIME' : 'RIGHT / COMPOSITE'}</span><strong>${n}</strong><small>stones · ${n - 1} walkers</small></div><div class="compare-verdict" aria-live="polite">Waiting for the first return.</div><div class="compare-card-stats"><div class="compare-local-tick"><span>CURRENT TICK</span><strong>0</strong></div><div class="compare-first-return"><span>FIRST DRAIN TICK</span><strong>—</strong></div></div><div class="compare-body"><div class="compare-ladder" role="group" aria-label="${n} stone vertical ladder"></div><div class="compare-side"><div class="compare-evidence" aria-live="polite"></div><div class="compare-drain"><div class="compare-drain-title">0<br><small>DRAIN</small></div><div class="compare-drain-total">0 / ${n - 1}</div><div class="compare-drain-list">No arrivals yet.</div></div></div></div><form class="compare-watch" novalidate><label for="compare-watch-${n}">WATCH WALKER <small>1–${n - 1}</small></label><div class="compare-watch-entry"><input id="compare-watch-${n}" type="text" inputmode="numeric" autocomplete="off" value="${selected[index]}" aria-label="Walker number on the ${n}-stone ladder"><button type="submit">Watch</button></div><p class="compare-watch-error" role="alert"></p></form><div class="compare-history" aria-live="polite"></div>`;
+    const minimumStride = index === 0 ? 2 : 1;
+    card.innerHTML = `<div class="compare-card-head"><span>${index === 0 ? 'LEFT / PRIME' : 'RIGHT / COMPOSITE'}</span><strong>${n}</strong><small>stones · ${n - 1} walkers</small></div><div class="compare-verdict" aria-live="polite">Waiting for the first return.</div><div class="compare-card-stats"><div class="compare-local-tick"><span>CURRENT TICK</span><strong>0</strong></div><div class="compare-first-return"><span>FIRST DRAIN TICK</span><strong>—</strong></div></div><div class="compare-body"><div class="compare-ladder" role="group" aria-label="${n} stone vertical ladder"></div><div class="compare-side"><div class="compare-evidence" aria-live="polite"></div><div class="compare-drain"><div class="compare-drain-title">0<br><small>DRAIN</small></div><div class="compare-drain-total">0 / ${n - 1}</div><div class="compare-drain-list">No arrivals yet.</div></div></div></div><form class="compare-watch" novalidate><label for="compare-watch-${n}">WATCH WALKER <small>${minimumStride}–${n - 1}</small></label><div class="compare-watch-entry"><input id="compare-watch-${n}" type="text" inputmode="numeric" autocomplete="off" value="${selected[index]}" aria-label="Walker number on the ${n}-stone ladder"><button type="submit">Watch</button></div><p class="compare-watch-error" role="alert"></p></form><div class="compare-history" aria-live="polite"></div>`;
     const ladder = card.querySelector('.compare-ladder');
     for (let rung = n - 1; rung >= 0; rung--) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'compare-rung';
       button.dataset.rung = String(rung);
+      button.disabled = index === 0 && rung === 1;
       ladder.append(button);
     }
     ladder.addEventListener('click', (event) => {
       const button = event.target.closest('[data-rung]');
-      if (!button || button.dataset.rung === '0') return;
+      if (!button || button.disabled || button.dataset.rung === '0') return;
       selected[index] = Number(button.dataset.rung);
       watchInput.value = String(selected[index]);
       watchInput.removeAttribute('aria-invalid');
@@ -53,9 +55,9 @@ function buildCards() {
       event.preventDefault();
       const raw = watchInput.value.trim();
       const stride = /^\d+$/.test(raw) ? Number(raw) : NaN;
-      if (!Number.isSafeInteger(stride) || stride < 1 || stride >= n) {
+      if (!Number.isSafeInteger(stride) || stride < minimumStride || stride >= n) {
         watchInput.setAttribute('aria-invalid', 'true');
-        watchError.textContent = `Enter a whole number from 1 to ${n - 1}.`;
+        watchError.textContent = `Enter a whole number from ${minimumStride} to ${n - 1}.`;
         return;
       }
       watchInput.removeAttribute('aria-invalid');

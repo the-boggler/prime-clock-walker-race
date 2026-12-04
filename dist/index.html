@@ -70,80 +70,8 @@
         <a class="beyond-clocks-link" href="https://the-boggler.github.io/bucks-horn/">Explore Buck’s Horn <span aria-hidden="true">↗</span></a>
       </section>
 
-      <div class="single-heading"><span class="section-number">EXPLORE ANY CLOCK</span><h2>Choose your own number.</h2><p>The single-clock view below keeps its own controls, histories, and exact large-number inspection.</p></div>
-      <section class="setup-card" aria-label="Single clock setup">
-        <div class="setup-top">
-          <form id="clock-form" class="number-form" novalidate>
-            <label for="number-input">NUMBER OF STONES <span>N ≥ 2</span></label>
-            <div class="input-line">
-              <input id="number-input" name="n" type="text" inputmode="numeric" autocomplete="off" maxlength="300" value="7" aria-describedby="input-help input-error">
-              <button class="apply-button" type="submit">Set clock</button>
-            </div>
-            <p id="input-help" class="input-help">Full animation: N ≤ 100. Larger numbers, up to 300 digits, open exact stride inspection without drawing every walker.</p>
-            <p id="input-error" class="form-error" role="alert" hidden></p>
-          </form>
-          <div class="preset-group" aria-label="Try a number">
-            <span class="field-label">TRY A CLOCK</span>
-            <div class="presets">
-              <button type="button" data-preset="7">7 <small>prime</small></button>
-              <button type="button" data-preset="9">9 <small>3 × 3</small></button>
-              <button type="button" data-preset="91">91 <small>7 × 13</small></button>
-              <button type="button" data-preset="97">97 <small>prime</small></button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="race-view" class="race-view" aria-label="Walker paths">
-        <div class="stats-row">
-          <div class="stat"><span>TICK</span><strong id="tick-value">0</strong></div>
-          <div class="stat"><span>WALKERS ACTIVE</span><strong id="active-value">6 <small>/ 6</small></strong></div>
-          <div class="stat stat-note"><span>PLAYBACK</span><strong id="race-status">Ready to start</strong></div>
-        </div>
-        <div id="reveal" class="reveal" aria-live="polite">
-          <div class="reveal-icon" aria-hidden="true">✳</div>
-          <div><span class="reveal-kicker">WHAT TO WATCH</span><h2 id="reveal-title">The first return tells a story.</h2><p id="reveal-copy">A walker disappears only when a hop lands exactly on the drain. Step or start to see the first return.</p></div>
-        </div>
-        <div class="workspace">
-          <div class="clock-panel">
-            <div class="panel-heading"><div><span class="section-number">01 / THE CLOCK</span><h2>All paths in motion</h2></div><div class="view-switch" aria-label="Clock view"><button id="ladder-button" type="button" aria-pressed="true">Ladder</button><button id="ring-button" type="button" aria-pressed="false">Ring</button></div></div>
-            <p id="clock-hint" class="clock-hint">The ladder follows the watched ghost. Tap a home stone to watch another walker.</p>
-            <div id="ladder-view" class="ladder-view">
-              <div id="ladder-steps" class="ladder-steps" aria-label="Numbered stones in a vertical scrolling ladder"></div>
-              <div class="drain-board"><div class="drain-head"><span class="drain-glyph">0</span><span>THE DRAIN<small>LANDED ON ZERO</small></span></div><div id="drain-total" class="drain-total" aria-live="polite">0 / 6 arrived</div><div id="drain-list" class="drain-list">No walkers have landed here yet.</div></div>
-            </div>
-            <div id="ring-scroll" class="ring-scroll" hidden><div id="ring-stage" class="ring-stage" aria-label="Numbered stones arranged around a circle"></div></div>
-            <div id="race-controls" class="control-bar">
-              <div class="transport">
-                <button id="start-button" class="primary-button" type="button">Start</button>
-                <button id="pause-button" type="button" disabled>Pause</button>
-                <button id="step-button" type="button">Single step</button>
-                <button id="restart-button" type="button">Restart</button>
-              </div>
-              <label class="speed-control" for="tick-duration">TIME / TICK <select id="tick-duration" aria-label="Time per tick"><option value="1">1 ms · instant result</option><option value="10">10 ms</option><option value="100">100 ms</option><option value="1000" selected>1 second</option><option value="2000">2 seconds</option><option value="3000">3 seconds</option><option value="4000">4 seconds</option><option value="5000">5 seconds</option></select></label>
-            </div>
-          </div>
-          <aside class="history-panel" aria-label="Walker histories">
-            <div class="panel-heading"><div><span class="section-number">02 / THE WALKERS</span><h2>Landing histories</h2></div></div>
-            <form id="history-jump-form" class="history-navigation" novalidate><label for="history-jump">WATCH WALKER <small id="history-jump-range">1–6</small></label><div class="history-jump-entry"><input id="history-jump" type="text" inputmode="numeric" autocomplete="off" value="3" aria-label="Walker number for this clock"><button type="submit">Watch</button></div><p id="history-jump-error" class="form-error" role="alert" hidden></p></form>
-            <div class="roster-heading"><span>ALL WALKERS</span><span id="history-page">3 / 6</span></div>
-            <div id="history-window" class="history-window" tabindex="0" aria-label="Swipeable walker landing histories"><div id="history-track" class="history-track"></div></div>
-            <div class="history-pager"><button id="history-prev" type="button" aria-label="Previous walker history">Previous</button><button id="history-next" type="button" aria-label="Next walker history">Next</button></div>
-            <p class="history-hint">Swipe horizontally or use the buttons to inspect every walker.</p>
-          </aside>
-        </div>
-      </section>
-
-      <section id="inspection-view" class="inspection-view" hidden aria-label="Large clock stride inspection">
-        <div class="inspection-lead"><span class="section-number">EXACT STRIDE INSPECTION</span><h2>A clock too large to animate in full.</h2><p>The full animation is limited to 100 stones so every walker and landing remains inspectable. Choose one stride below. Its return is exact, but one stride cannot decide whether the whole clock is prime.</p></div>
-        <form id="stride-form" class="stride-form" novalidate><label for="stride-input">STRIDE <span>1 THROUGH N − 1</span></label><div class="input-line"><input id="stride-input" type="text" inputmode="numeric" maxlength="300" value="1"><button class="apply-button" type="submit">Inspect stride</button></div><p id="stride-error" class="form-error" role="alert" hidden></p></form>
-        <div class="inspection-result"><div><span>EXACT RETURN TICK</span><strong id="return-tick">—</strong></div><p id="return-formula"></p></div>
-        <div class="inspection-progress"><div class="roster-heading"><span>BOUNDED LANDINGS</span><span id="inspection-count">0 / 24</span></div><div id="inspection-landings" class="landing-sample">No landings yet.</div><div class="transport"><button id="inspect-step" class="primary-button" type="button">Next landing</button><button id="inspect-reset" type="button">Reset landings</button></div><p>Showing at most 24 landings. If the return tick is later, this is only the beginning of the path.</p></div>
-      </section>
     </main>
-    <footer><span>PRIME CLOCK / WALKER PATHS</span><span>For more fun with primes, see <a href="https://the-boggler.github.io/bucks-horn/">Buck’s Horn</a>.</span><span>0 IS THE DRAIN · N WRAPS TO 0</span></footer>
   </div>
-  <script type="module" src="./app.js"></script>
   <script type="module" src="./comparison.js"></script>
   <script type="module" src="./ring-explainer.js"></script>
 </body>

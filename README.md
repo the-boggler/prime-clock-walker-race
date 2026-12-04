@@ -20,14 +20,9 @@ GitHub Actions runs the tests and publishes `dist/` to [the production site](htt
 npm test
 ```
 
-The full animation supports `2 ≤ N ≤ 100`. Larger exact integers open a single-stride inspection view. Arithmetic there uses `BigInt`, with return tick `N ÷ gcd(N, stride)` and at most 24 stepped landings. One inspected stride is not used as a primality verdict.
+The comparison starts with prime 97 beside composite 143 and lets visitors pick another prime and composite pair. Available pairs ensure the composite's first drain comes before the prime's. Synchronized, scrollable ladders show drain boards and early-return evidence. The first drain ticks for the starting pair are 97 and 11 respectively. At tick 11, the composite ladder freezes on its proof while the prime ladder continues to tick 97. The comparison ladder permits up to 150 stones. Visitors can follow strides 2 through N − 1 on the prime clock, and 1 through N − 1 on the composite clock. The drain percentage is the share of walkers that have landed on zero, not a probability of primality.
 
-The vertical ladder is the default view. The walkers panel contains a horizontal, swipeable history for every walker, with page buttons and a direct picker.
-Each ladder highlights only the watched walker's current rung and scrolls to follow it, including when that walker reaches the drain. Other ghosts remain visible but subdued.
-
-The comparison starts with prime 97 beside composite 143 and lets visitors pick another prime and composite pair. Available pairs ensure the composite's first drain comes before the prime's. Synchronized, scrollable ladders show drain boards and early-return evidence. The first drain ticks for the starting pair are 97 and 11 respectively. At tick 11, the composite ladder freezes on its proof while the prime ladder continues to tick 97. The comparison ladder permits up to 150 stones; the customizable ring stays limited to 100. The drain percentage is the share of walkers that have landed on zero, not a probability of primality.
-
-Beneath the limited prime/composite comparison, an "Explore beyond the drawn clocks" card links to [Buck’s Horn](https://the-boggler.github.io/bucks-horn/). The single-number clock remains available below for full small-clock animation or exact large-number stride inspection.
+The page ends with a "More fun with primes" card linking to [Buck’s Horn](https://the-boggler.github.io/bucks-horn/).
 
 Immediately after the introduction, two small ring diagrams follow walker 3. At rest, the visited route is yellow: all seven stones on 7, and only 3, 6, and the drain at 0 on 9 (where a landing at 9 wraps). A Play button runs both journeys on shared one-second ticks, lighting each visited stone green as walker 3 lands, then looping after the 7-clock ghost drains. The diagrams label each landing tick and explain why a hop drains only when it lands on zero.
 
