@@ -1,0 +1,8 @@
+{
+  "name": "prime-clock-walker-race",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
