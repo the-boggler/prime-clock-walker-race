@@ -48,7 +48,7 @@ let nextTickTimer = null;
 function setButtonState() {
   playButton.setAttribute('aria-pressed', String(playing));
   playIcon.textContent = playing ? 'Ⅱ' : '▶';
-  playLabel.textContent = playing ? 'Pause journey' : 'Play journey';
+  playLabel.textContent = playing ? 'Pause Journey' : 'Play Journey';
 }
 
 function resetJourney() {

@@ -24,6 +24,6 @@ The comparison starts with prime 97 beside composite 143 and lets visitors pick 
 
 The page ends with a "More fun with primes" card linking to [Buck’s Horn](https://the-boggler.github.io/bucks-horn/).
 
-Immediately after the introduction, two small ring diagrams follow walker 3. At rest, the visited route is yellow: all seven stones on 7, and only 3, 6, and the drain at 0 on 9 (where a landing at 9 wraps). A Play button runs both journeys on shared one-second ticks, lighting each visited stone green as walker 3 lands, then looping after the 7-clock ghost drains. The diagrams label each landing tick and explain why a hop drains only when it lands on zero.
+Immediately after the introduction, two small ring diagrams follow walker 3. At rest, the visited route is yellow: all seven stones on 7, and only 3, 6, and the drain at 0 on 9 (where a landing at 9 wraps). A large Play Journey button beneath the rings runs both journeys on shared one-second ticks, lighting each visited stone green as walker 3 lands, then looping after the 7-clock ghost drains. The diagrams label each landing tick and explain why a hop drains only when it lands on zero.
 
 Playback defaults to one second per tick and offers 1 ms instant result, 10 ms, 100 ms, and two through five seconds. This changes only the timer; the landing sequence and all tick-based results stay the same. The 1 ms setting renders only the complete result while recording every landing. At 10 ms, the display may skip visual frames while recording every landing.
