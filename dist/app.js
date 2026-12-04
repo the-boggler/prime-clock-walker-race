@@ -1,5 +1,5 @@
 import {
-  FULL_RACE_LIMIT, INSPECTION_LANDING_LIMIT, parseWholeNumber,
+  FULL_RACE_LIMIT, INSPECTION_LANDING_LIMIT, MAX_CLOCK_DIGITS, parseWholeNumber,
   exactReturnTick, landingAt, createRace, stepRace, activeCount,
   primeEvidenceReached
 } from './logic.js';
@@ -372,6 +372,7 @@ function setView(mode) {
 function setInspectionStride(value) {
   const input = String(value).trim();
   if (!/^\d+$/.test(input)) { showError(els.strideError, 'Enter a whole number using digits only.'); return; }
+  if (input.replace(/^0+/, '').length > MAX_CLOCK_DIGITS) { showError(els.strideError, `Enter at most ${MAX_CLOCK_DIGITS} digits.`); return; }
   const stride = BigInt(input);
   if (stride < 1n || stride >= n) { showError(els.strideError, 'Choose a stride from 1 through N − 1.'); return; }
   showError(els.strideError, '');

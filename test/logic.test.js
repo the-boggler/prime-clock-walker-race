@@ -95,10 +95,11 @@ test('the full simulation never advances beyond its N-tick return guard', () => 
 });
 
 test('invalid numbers are rejected without rounding', () => {
-  for (const input of ['', '1', '1.5', '-9', '3e5', 'abc']) {
+  for (const input of ['', '1', '1.5', '-9', '3e5', 'abc', '9'.repeat(301)]) {
     assert.throws(() => parseWholeNumber(input));
   }
   assert.equal(parseWholeNumber('9007199254740993'), 9007199254740993n);
+  assert.equal(parseWholeNumber('0'.repeat(20) + '97'), 97n);
   assert.throws(() => createRace(FULL_RACE_LIMIT + 1));
 });
 

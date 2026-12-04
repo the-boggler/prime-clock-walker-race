@@ -1,10 +1,13 @@
 export const FULL_RACE_LIMIT = 100;
 export const INSPECTION_LANDING_LIMIT = 24;
+export const MAX_CLOCK_DIGITS = 300;
 
 export function parseWholeNumber(value) {
   const input = String(value).trim();
   if (!/^\d+$/.test(input)) throw new Error('Enter a whole number using digits only.');
-  const n = BigInt(input);
+  const digits = input.replace(/^0+/, '') || '0';
+  if (digits.length > MAX_CLOCK_DIGITS) throw new Error(`Enter at most ${MAX_CLOCK_DIGITS} digits for browser inspection.`);
+  const n = BigInt(digits);
   if (n < 2n) throw new Error('N must be at least 2.');
   return n;
 }

@@ -8,6 +8,7 @@
   <title>Prime Clock: Walker Paths</title>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./comparison.css">
+  <link rel="stylesheet" href="./free-comparison.css">
 </head>
 <body>
   <div class="page-shell">
@@ -42,16 +43,30 @@
         <div class="control-bar compare-controls"><div class="transport"><button id="compare-start" class="primary-button" type="button">Start</button><button id="compare-pause" type="button" disabled>Pause</button><button id="compare-step" type="button">Single step</button><button id="compare-restart" type="button">Restart</button></div><div class="compare-options"><label class="speed-control" for="compare-duration">TIME / TICK <select id="compare-duration" aria-label="Comparison time per tick"><option value="1">1 ms · instant result</option><option value="10">10 ms</option><option value="100">100 ms</option><option value="1000" selected>1 second</option><option value="2000">2 seconds</option><option value="3000">3 seconds</option><option value="4000">4 seconds</option><option value="5000">5 seconds</option></select></label></div></div>
       </section>
 
+      <section id="free-comparison" class="free-comparison" aria-labelledby="free-comparison-title">
+        <div class="free-comparison-heading"><span class="section-number">EXPLORE BEYOND THE DRAWN CLOCKS</span><h2 id="free-comparison-title">Pick any two numbers.</h2><p>Compare their first returns to zero. A composite's earliest drain tick reveals its smallest prime factor. If no walker drains through tick ⌊√N⌋, the number is prime and all walkers first return at tick N.</p></div>
+        <div class="free-comparison-notes"><div><strong>What this is good for</strong><p>Use the small animated race above to see why an early return proves a factor. Compare larger numbers without drawing every path. Tick counts depend on the numbers you choose: a small prime can drain before a composite with a larger smallest factor.</p></div><div><strong>Large-number limits</strong><p>Drawing a walker for every stone of a huge number could slow or freeze a browser. This test analyzes at most 300 digits per number, off the main page, for about 2 seconds each. It may stop without an answer; a probable result is not proof and should not be used to choose cryptographic primes.</p></div></div>
+        <form id="free-comparison-form" class="free-comparison-form" novalidate>
+          <label for="free-number-a">NUMBER A<input id="free-number-a" type="text" inputmode="numeric" autocomplete="off" maxlength="300" value="97" aria-describedby="free-comparison-help free-comparison-error"></label>
+          <label for="free-number-b">NUMBER B<input id="free-number-b" type="text" inputmode="numeric" autocomplete="off" maxlength="300" value="143" aria-describedby="free-comparison-help free-comparison-error"></label>
+          <button class="primary-button" type="submit">Analyze both</button>
+          <p id="free-comparison-help">Whole numbers from 2 upward, up to 300 digits. Hard cases may stop without a verdict.</p>
+          <p id="free-comparison-error" role="alert" hidden></p>
+        </form>
+        <div id="free-comparison-results" class="free-comparison-results" aria-live="polite"></div>
+        <p id="free-comparison-summary" class="free-comparison-summary" aria-live="polite"></p>
+      </section>
+
       <div class="single-heading"><span class="section-number">EXPLORE ANY CLOCK</span><h2>Choose your own number.</h2><p>The single-clock view below keeps its own controls, histories, and exact large-number inspection.</p></div>
       <section class="setup-card" aria-label="Single clock setup">
         <div class="setup-top">
           <form id="clock-form" class="number-form" novalidate>
             <label for="number-input">NUMBER OF STONES <span>N ≥ 2</span></label>
             <div class="input-line">
-              <input id="number-input" name="n" type="text" inputmode="numeric" autocomplete="off" value="7" aria-describedby="input-help input-error">
+              <input id="number-input" name="n" type="text" inputmode="numeric" autocomplete="off" maxlength="300" value="7" aria-describedby="input-help input-error">
               <button class="apply-button" type="submit">Set clock</button>
             </div>
-            <p id="input-help" class="input-help">Full animation: N ≤ 100. Larger numbers open exact stride inspection.</p>
+            <p id="input-help" class="input-help">Full animation: N ≤ 100. Larger numbers, up to 300 digits, open exact stride inspection without drawing every walker.</p>
             <p id="input-error" class="form-error" role="alert" hidden></p>
           </form>
           <div class="preset-group" aria-label="Try a number">
@@ -108,7 +123,7 @@
 
       <section id="inspection-view" class="inspection-view" hidden aria-label="Large clock stride inspection">
         <div class="inspection-lead"><span class="section-number">EXACT STRIDE INSPECTION</span><h2>A clock too large to animate in full.</h2><p>The full animation is limited to 100 stones so every walker and landing remains inspectable. Choose one stride below. Its return is exact, but one stride cannot decide whether the whole clock is prime.</p></div>
-        <form id="stride-form" class="stride-form" novalidate><label for="stride-input">STRIDE <span>1 THROUGH N − 1</span></label><div class="input-line"><input id="stride-input" type="text" inputmode="numeric" value="1"><button class="apply-button" type="submit">Inspect stride</button></div><p id="stride-error" class="form-error" role="alert" hidden></p></form>
+        <form id="stride-form" class="stride-form" novalidate><label for="stride-input">STRIDE <span>1 THROUGH N − 1</span></label><div class="input-line"><input id="stride-input" type="text" inputmode="numeric" maxlength="300" value="1"><button class="apply-button" type="submit">Inspect stride</button></div><p id="stride-error" class="form-error" role="alert" hidden></p></form>
         <div class="inspection-result"><div><span>EXACT RETURN TICK</span><strong id="return-tick">—</strong></div><p id="return-formula"></p></div>
         <div class="inspection-progress"><div class="roster-heading"><span>BOUNDED LANDINGS</span><span id="inspection-count">0 / 24</span></div><div id="inspection-landings" class="landing-sample">No landings yet.</div><div class="transport"><button id="inspect-step" class="primary-button" type="button">Next landing</button><button id="inspect-reset" type="button">Reset landings</button></div><p>Showing at most 24 landings. If the return tick is later, this is only the beginning of the path.</p></div>
       </section>
@@ -117,5 +132,6 @@
   </div>
   <script type="module" src="./app.js"></script>
   <script type="module" src="./comparison.js"></script>
+  <script type="module" src="./free-comparison.js"></script>
 </body>
 </html>

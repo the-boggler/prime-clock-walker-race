@@ -1,0 +1,34 @@
+.free-comparison{margin:0 0 74px;padding:26px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#162b2c,#111b27)}
+.free-comparison-heading h2{margin:6px 0 10px;font-size:clamp(1.9rem,3.2vw,3rem);letter-spacing:-.04em}
+.free-comparison-heading p{max-width:880px;margin:0;color:var(--text);font-size:1rem}
+.free-comparison-notes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
+.free-comparison-notes>div{padding:16px 18px;border:1px solid #466355;border-radius:10px;background:#192c2a}
+.free-comparison-notes>div:last-child{border-color:#8c7651;background:#2c2925}
+.free-comparison-notes strong{color:var(--mint);font-family:'Space Grotesk',sans-serif;font-size:1.1rem}
+.free-comparison-notes>div:last-child strong{color:var(--gold)}
+.free-comparison-notes p{margin:7px 0 0;color:#c6d6ca;font-size:.92rem;line-height:1.5}
+.free-comparison-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:12px;padding:18px;border:1px solid var(--line);border-radius:11px;background:#111f28}
+.free-comparison-form label{display:grid;gap:8px;color:var(--mint);font-family:'DM Mono',monospace;font-size:.88rem;letter-spacing:.06em}
+.free-comparison-form input{width:100%;min-width:0;height:46px;padding:0 13px;border:1px solid #63816c;border-radius:8px;background:#0d191f;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:1.12rem}
+.free-comparison-form input[aria-invalid="true"]{border-color:var(--coral)}
+.free-comparison-form input:focus-visible,.free-comparison-form button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.free-comparison-form button{height:46px;padding:0 18px;border:1px solid var(--mint);border-radius:8px;background:var(--mint);color:#142115;font-size:.9rem;font-weight:700;white-space:nowrap}
+#free-comparison-help,#free-comparison-error{grid-column:1/-1;margin:0;font-size:.86rem}
+#free-comparison-help{color:var(--muted)}
+#free-comparison-error{color:var(--coral)}
+#free-comparison-error[hidden]{display:none}
+.free-comparison-results{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.free-result-card{min-width:0;padding:18px;border:1px solid #52745a;border-radius:11px;background:#1b302b}
+.free-result-card.composite{border-color:#9a7952;background:#302a24}
+.free-result-card.unknown{border-color:#607381;background:#202a32}
+.free-result-card>span{display:block;color:var(--muted);font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.08em}
+.free-result-number{display:block;margin:5px 0 14px;color:var(--text);font-family:'Space Grotesk',sans-serif;font-size:clamp(1.35rem,2.5vw,2rem);overflow-wrap:anywhere}
+.free-result-card h3{margin:0 0 8px;color:var(--mint);font-size:1.18rem}
+.free-result-card.composite h3{color:var(--gold)}
+.free-result-card.unknown h3{color:var(--text)}
+.free-result-card p{margin:0;color:#d2dfd6;font-size:.95rem;overflow-wrap:anywhere}
+.free-result-tick{display:block;margin-top:18px;padding-top:13px;border-top:1px solid #54715e;color:var(--text);font-family:'DM Mono',monospace;font-size:.88rem;overflow-wrap:anywhere}
+.free-comparison-summary{margin:14px 0 0;padding:13px 16px;border-left:3px solid var(--mint);border-radius:0 8px 8px 0;background:#1d312b;color:var(--text);font-size:1rem}
+.free-comparison-summary:empty{display:none}
+@media(max-width:850px){.free-comparison-form{grid-template-columns:1fr 1fr}.free-comparison-form button{grid-column:1/-1}.free-comparison-notes{grid-template-columns:1fr}}
+@media(max-width:650px){.free-comparison{padding:17px;margin-bottom:55px}.free-comparison-form,.free-comparison-results{grid-template-columns:1fr}.free-comparison-form button{grid-column:auto}}
