@@ -24,7 +24,7 @@
 .example-ring-center strong{color:var(--mint);font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1}
 .composite-example .example-ring-center strong{color:var(--gold)}
 .example-ring-center small{color:var(--text);font-size:.75rem}
-.example-stone{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #607b6c;border-radius:50%;background:#254238;color:#d5f1cd;box-shadow:0 4px 10px #0008}
+.example-stone{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #607b6c;border-radius:50%;background:#254238;color:#d5f1cd;box-shadow:0 4px 10px #0008;transition:background-color .25s ease,color .25s ease,box-shadow .25s ease}
 .example-stone strong{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;line-height:1.1}
 .example-stone small{font-family:'DM Mono',monospace;font-size:.62rem;line-height:1}
 .example-stone.home{border:2px solid var(--gold);box-shadow:0 0 0 4px #f5d2742b,0 4px 10px #0008}
@@ -34,9 +34,9 @@
 .example-stone.drain.visited{border-color:var(--coral);box-shadow:0 0 0 4px #ff8c7240,0 4px 10px #0008}
 .ring-animating .example-stone.visited:not(.journey-lit){border-color:#536266;background:#1d292b;color:#82938c;box-shadow:none}
 .ring-animating .example-stone.drain.visited:not(.journey-lit){border-color:var(--coral);background:#5a322e;color:#ffe1d9}
-.example-stone.current-landing{z-index:3;box-shadow:0 0 0 5px #fff7d1,0 0 22px #f5d274a0}
-.example-journey-ghost{position:absolute;z-index:4;transform:translate(-50%,-50%);width:27px;height:27px;display:flex;align-items:center;justify-content:center;border:2px solid var(--gold);border-radius:50%;background:#fff5cc;color:#30230c;box-shadow:0 0 0 4px #f5d27455,0 5px 12px #0009;font-family:'DM Mono',monospace;font-size:.78rem;font-weight:700;pointer-events:none;transition:left .62s ease,top .62s ease,transform .28s,opacity .28s}
-.example-journey-ghost.draining{transform:translate(-50%,-50%) scale(.12);opacity:0;transition:left .62s ease,top .62s ease,transform .28s ease,opacity .28s ease}
+.ring-animating .example-stone.visited.journey-lit{border-color:#e4ffc4;background:var(--mint);color:#17220f;box-shadow:0 0 0 4px #b8f07b45,0 0 16px #b8f07b66}
+.ring-animating .example-stone.drain.visited.journey-lit{border-color:var(--coral)}
+.ring-animating .example-stone.current-landing{z-index:3;box-shadow:0 0 0 6px #d5ffae,0 0 26px #b8f07bc9}
 .example-wrap-label{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:3px 6px;border:1px solid #a88245;border-radius:4px;background:#302a24;color:var(--gold);font-family:'DM Mono',monospace;font-size:.61rem;line-height:1;white-space:nowrap}
 .ring-example-status{margin:5px 0 12px;color:var(--mint);font-size:1rem;font-weight:700;text-align:center}
 .composite-example .ring-example-status{color:var(--gold)}
