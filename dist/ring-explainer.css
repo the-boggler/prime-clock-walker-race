@@ -1,4 +1,4 @@
-.ring-explainer{margin:56px 0 20px;padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#172d2b,#111d2a)}
+.ring-explainer{margin:0 0 56px;padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#172d2b,#111d2a)}
 .ring-explainer-heading h2{margin:7px 0 10px;font-size:clamp(1.85rem,3.3vw,3rem);letter-spacing:-.04em}
 .ring-explainer-heading p{max-width:900px;margin:0;color:#c9d8ce;font-size:1rem}
 .ring-rule{display:flex;gap:18px;align-items:baseline;margin:22px 0;padding:14px 17px;border-left:3px solid var(--mint);border-radius:0 9px 9px 0;background:#21372e}
