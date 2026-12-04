@@ -46,6 +46,7 @@ const playButton = document.getElementById('ring-play-button');
 const playIcon = playButton.querySelector('.ring-play-icon');
 const playLabel = playButton.querySelector('.ring-play-label');
 const playbackStatus = document.getElementById('ring-playback-status');
+const TICK_MS = 1000;
 let tick = 0;
 let playing = false;
 let nextTickTimer = null;
@@ -110,7 +111,7 @@ function showNextTick() {
       landingTimer = null;
     }, 620);
   }
-  nextTickTimer = setTimeout(showNextTick, tick === 7 ? 1800 : 1100);
+  nextTickTimer = setTimeout(showNextTick, tick === 7 ? 1800 : TICK_MS);
 }
 
 playButton.addEventListener('click', () => {
@@ -126,7 +127,7 @@ playButton.addEventListener('click', () => {
       showNextTick();
     } else {
       playbackStatus.textContent = `Continuing after tick ${tick}.`;
-      nextTickTimer = setTimeout(showNextTick, tick === 7 ? 1800 : 1100);
+      nextTickTimer = setTimeout(showNextTick, tick === 7 ? 1800 : TICK_MS);
     }
   }
   setButtonState();
