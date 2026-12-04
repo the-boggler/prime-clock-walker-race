@@ -10,6 +10,10 @@ npm run dev
 
 Open `http://localhost:8765` in your browser. Stop the server with Ctrl+C. The site has no build step or install step beyond Node.js.
 
+## Publish
+
+GitHub Actions runs the tests and publishes `dist/` to [the production site](https://the-boggler.github.io/prime-clock-walker-race/) on every push to `main`. You can also run the **Publish Prime Clock** workflow manually from the repository's Actions tab.
+
 ## Test
 
 ```sh
