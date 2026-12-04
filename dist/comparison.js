@@ -1,8 +1,12 @@
 import { primeEvidenceReached } from './logic.js';
-import { COMPARISON_CLOCKS, createComparison, stepComparison, comparisonTick, comparisonMovingCount } from './compare-logic.js';
+import { COMPARISON_CLOCKS, COMPARISON_LADDER_LIMIT, createComparison, stepComparison, comparisonTick, comparisonMovingCount, firstDrainTick, isPrimeClock, isDemonstrationPair } from './compare-logic.js';
 
 const $ = (id) => document.getElementById(id);
 const grid = $('compare-grid');
+const pairForm = $('compare-pair-form');
+const primeSelect = $('compare-prime');
+const compositeSelect = $('compare-composite');
+const outcome = $('compare-outcome');
 const controls = {
   tick: $('compare-tick'), status: $('compare-status'),
   start: $('compare-start'), pause: $('compare-pause'), step: $('compare-step'),
@@ -10,7 +14,7 @@ const controls = {
 };
 
 let races = createComparison();
-let selected = [13, 13];
+let selected = races.map((race) => Math.min(13, race.n - 1));
 let timer = null;
 let running = false;
 let nextTickAt = 0;
@@ -18,11 +22,13 @@ const cards = [];
 
 function buildCards() {
   grid.replaceChildren();
-  COMPARISON_CLOCKS.forEach((n, index) => {
+  cards.length = 0;
+  races.forEach((race, index) => {
+    const n = race.n;
     const card = document.createElement('article');
     card.className = `compare-card${index === 0 ? ' prime-card' : ''}`;
     card.setAttribute('aria-label', `${n} stone comparison clock`);
-    card.innerHTML = `<div class="compare-card-head"><span>${index === 0 ? 'LEFT / PRIME' : 'RIGHT / LARGER COMPOSITE'}</span><strong>${n}</strong><small>stones · ${n - 1} walkers</small></div><div class="compare-verdict" aria-live="polite">Waiting for the first return.</div><div class="compare-card-stats"><div class="compare-local-tick"><span>CURRENT TICK</span><strong>0</strong></div><div class="compare-first-return"><span>FIRST DRAIN TICK</span><strong>—</strong></div></div><div class="compare-body"><div class="compare-ladder" role="group" aria-label="${n} stone vertical ladder"></div><div class="compare-side"><div class="compare-evidence" aria-live="polite"></div><div class="compare-drain"><div class="compare-drain-title">0<br><small>DRAIN</small></div><div class="compare-drain-total">0 / ${n - 1}</div><div class="compare-drain-list">No arrivals yet.</div></div></div></div><form class="compare-watch" novalidate><label for="compare-watch-${n}">WATCH WALKER <small>1–${n - 1}</small></label><div class="compare-watch-entry"><input id="compare-watch-${n}" type="text" inputmode="numeric" autocomplete="off" value="13" aria-label="Walker number on the ${n}-stone ladder"><button type="submit">Watch</button></div><p class="compare-watch-error" role="alert"></p></form><div class="compare-history" aria-live="polite"></div>`;
+    card.innerHTML = `<div class="compare-card-head"><span>${index === 0 ? 'LEFT / PRIME' : 'RIGHT / COMPOSITE'}</span><strong>${n}</strong><small>stones · ${n - 1} walkers</small></div><div class="compare-verdict" aria-live="polite">Waiting for the first return.</div><div class="compare-card-stats"><div class="compare-local-tick"><span>CURRENT TICK</span><strong>0</strong></div><div class="compare-first-return"><span>FIRST DRAIN TICK</span><strong>—</strong></div></div><div class="compare-body"><div class="compare-ladder" role="group" aria-label="${n} stone vertical ladder"></div><div class="compare-side"><div class="compare-evidence" aria-live="polite"></div><div class="compare-drain"><div class="compare-drain-title">0<br><small>DRAIN</small></div><div class="compare-drain-total">0 / ${n - 1}</div><div class="compare-drain-list">No arrivals yet.</div></div></div></div><form class="compare-watch" novalidate><label for="compare-watch-${n}">WATCH WALKER <small>1–${n - 1}</small></label><div class="compare-watch-entry"><input id="compare-watch-${n}" type="text" inputmode="numeric" autocomplete="off" value="${selected[index]}" aria-label="Walker number on the ${n}-stone ladder"><button type="submit">Watch</button></div><p class="compare-watch-error" role="alert"></p></form><div class="compare-history" aria-live="polite"></div>`;
     const ladder = card.querySelector('.compare-ladder');
     for (let rung = n - 1; rung >= 0; rung--) {
       const button = document.createElement('button');
@@ -126,7 +132,7 @@ function renderCard(index) {
   }
   if (race.firstDrain && race.firstDrain.tick < race.n) {
     const tick = race.firstDrain.tick;
-    ui.verdict.innerHTML = `<strong>${tick} × ${race.n / tick} = ${race.n}</strong><span>Each tick is one hop. Walkers ${race.firstDrain.winners.join(', ')} first reach the drain after ${tick} ticks; that count reveals the smallest prime factor. This ladder freezes here; 97 continues.</span>`;
+    ui.verdict.innerHTML = `<strong>${tick} × ${race.n / tick} = ${race.n}</strong><span>Each tick is one hop. Walkers ${race.firstDrain.winners.join(', ')} first reach the drain after ${tick} ticks; that count reveals the smallest prime factor. This ladder freezes here; ${races[0].n} continues.</span>`;
     ui.verdict.className = 'compare-verdict factor';
   } else if (primeEvidenceReached(race)) {
     ui.verdict.innerHTML = `<strong>Prime: no early return is possible.</strong><span>Checked through tick ${Math.floor(Math.sqrt(race.n))}.${race.firstDrain ? ` All walkers drained at tick ${race.firstDrain.tick}.` : ' Walkers continue.'}</span>`;
@@ -150,6 +156,12 @@ function render() {
   controls.pause.disabled = tick === 0 || active === 0;
   controls.pause.textContent = running ? 'Pause' : 'Resume';
   controls.step.disabled = active === 0;
+  const [prime, composite] = races;
+  outcome.textContent = prime.firstDrain
+    ? `Prime ${prime.n} first drained at tick ${prime.firstDrain.tick}; composite ${composite.n} first drained at tick ${composite.firstDrain.tick}. The prime took ${prime.firstDrain.tick - composite.firstDrain.tick} more ticks.`
+    : composite.firstDrain
+      ? `Composite ${composite.n} first drained at tick ${composite.firstDrain.tick}. Prime ${prime.n} is still moving without a drain.`
+      : `Watch for the first drain: composite ${composite.n} will stop when it appears; prime ${prime.n} keeps going.`;
 }
 
 function stop() {
@@ -169,7 +181,7 @@ function schedule() {
   if (timer !== null) cancelAnimationFrame(timer);
   if (!running) return;
   if (Number(controls.duration.value) === 1) {
-    while (comparisonTick(races) < Math.max(...COMPARISON_CLOCKS) && comparisonMovingCount(races) > 0) {
+    while (comparisonTick(races) < Math.max(...races.map((race) => race.n)) && comparisonMovingCount(races) > 0) {
       stepComparison(races);
     }
     stop();
@@ -185,12 +197,12 @@ function playFrame(now) {
   if (!running) return;
   let advanced = false;
   const interval = Number(controls.duration.value);
-  while (running && now >= nextTickAt && comparisonTick(races) < Math.max(...COMPARISON_CLOCKS) && comparisonMovingCount(races) > 0) {
+  while (running && now >= nextTickAt && comparisonTick(races) < Math.max(...races.map((race) => race.n)) && comparisonMovingCount(races) > 0) {
     stepComparison(races);
     nextTickAt += interval;
     advanced = true;
   }
-  if (comparisonMovingCount(races) === 0 || comparisonTick(races) >= Math.max(...COMPARISON_CLOCKS)) stop();
+  if (comparisonMovingCount(races) === 0 || comparisonTick(races) >= Math.max(...races.map((race) => race.n))) stop();
   if (advanced) render();
   if (running) timer = requestAnimationFrame(playFrame);
 }
@@ -210,13 +222,46 @@ controls.pause.addEventListener('click', () => {
 });
 controls.step.addEventListener('click', () => { if (running) stop(); step(); });
 controls.restart.addEventListener('click', () => {
-  stop();
-  races = createComparison();
-  selected = [13, 13];
-  render();
-  for (const ui of cards) ui.ladder.scrollTop = ui.ladder.scrollHeight;
+  resetRace(races.map((race) => race.n));
 });
 controls.duration.addEventListener('change', schedule);
+
+function resetRace(pair) {
+  stop();
+  races = createComparison(pair);
+  selected = races.map((race) => Math.min(13, race.n - 1));
+  buildCards();
+  render();
+}
+
+function fillComposites() {
+  const prime = Number(primeSelect.value);
+  const previous = Number(compositeSelect.value);
+  compositeSelect.replaceChildren();
+  for (let n = 4; n <= COMPARISON_LADDER_LIMIT; n++) {
+    if (!isDemonstrationPair(prime, n)) continue;
+    const option = document.createElement('option');
+    option.value = String(n);
+    option.textContent = `${n} · first drain tick ${firstDrainTick(n)}`;
+    compositeSelect.append(option);
+  }
+  compositeSelect.value = String(isDemonstrationPair(prime, previous) ? previous : isDemonstrationPair(prime, COMPARISON_CLOCKS[1]) ? COMPARISON_CLOCKS[1] : Number(compositeSelect.options[0].value));
+}
+
+for (let n = 3; n <= COMPARISON_LADDER_LIMIT; n++) {
+  if (!isPrimeClock(n)) continue;
+  const option = document.createElement('option');
+  option.value = String(n);
+  option.textContent = `${n} stones`;
+  primeSelect.append(option);
+}
+primeSelect.value = String(COMPARISON_CLOCKS[0]);
+fillComposites();
+primeSelect.addEventListener('change', fillComposites);
+pairForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  resetRace([Number(primeSelect.value), Number(compositeSelect.value)]);
+});
 
 buildCards();
 render();

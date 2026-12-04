@@ -22,15 +22,22 @@
         <div>
           <p class="eyebrow">EVERY STRIDE. ONE CLOCK. ONE DRAIN.</p>
           <h1 id="page-title">Watch every stride <em>find its path.</em></h1>
-          <p class="lede">Every nonzero stone has a walker. Its dim ghost begins at home, then moves by its own stride. Compare prime 97 with larger composite 143, then explore any number below.</p>
+          <p class="lede">Every nonzero stone has a walker. Its dim ghost begins at home, then moves by its own stride. Start with prime 97 and composite 143, pick your own pair, then explore a single clock below.</p>
         </div>
         <div class="intro-index" aria-hidden="true">01 <span> / ∞</span></div>
       </section>
 
       <section id="comparison" class="comparison-section" aria-labelledby="comparison-title">
-        <div class="comparison-heading"><div><span class="section-number">TWO CLOCKS / ONE TICK</span><h2 id="comparison-title">Which clock waits longer for zero?</h2><p>Prime 97 and larger composite 143 advance together. When a ghost first lands on zero, 143 stops at its proof. The 97 ladder keeps ticking until its first return. The drain percentage counts walkers, not probability.</p></div><span class="comparison-swipe">SWIPE TO COMPARE ON PHONE</span></div>
+        <div class="comparison-heading"><div><span class="section-number">TWO CLOCKS / ONE TICK</span><h2 id="comparison-title">Which clock waits longer for zero?</h2><p>Start with prime 97 and composite 143, or choose a pair below. Both advance together. The composite freezes at its first drain while the prime keeps moving until its first return. The drain percentage counts walkers, not probability.</p></div><span class="comparison-swipe">SWIPE TO COMPARE ON PHONE</span></div>
+        <form id="compare-pair-form" class="compare-pair-form">
+          <div class="compare-pair-intro"><span class="section-number">BUILD YOUR OWN RACE</span><strong>Pick a prime and a composite.</strong><p>Choose clocks up to 150 stones. The composite choices drain before your prime, so you can watch the difference.</p></div>
+          <label for="compare-prime">PRIME CLOCK<select id="compare-prime" aria-label="Pick a prime number"></select></label>
+          <label for="compare-composite">COMPOSITE CLOCK<select id="compare-composite" aria-label="Pick a composite number"></select></label>
+          <button class="primary-button" type="submit">Set race</button>
+        </form>
         <div class="comparison-key" aria-label="How ticks and hops work"><div><strong>1 TICK</strong><span>One simultaneous hop for every moving walker.</span></div><div><strong>HOP LENGTH</strong><span>A walker moves its home number of stones per tick. Walker 13 moves 13 stones, wrapping around the clock.</span></div></div>
         <div class="comparison-stats"><div><span>SHARED TICK</span><strong id="compare-tick">0</strong></div><div><span>PLAYBACK</span><strong id="compare-status">Ready to start</strong></div></div>
+        <p id="compare-outcome" class="compare-outcome" aria-live="polite"></p>
         <div id="compare-grid" class="compare-grid" aria-label="Two synchronized walker ladders"></div>
         <div class="control-bar compare-controls"><div class="transport"><button id="compare-start" class="primary-button" type="button">Start</button><button id="compare-pause" type="button" disabled>Pause</button><button id="compare-step" type="button">Single step</button><button id="compare-restart" type="button">Restart</button></div><div class="compare-options"><label class="speed-control" for="compare-duration">TIME / TICK <select id="compare-duration" aria-label="Comparison time per tick"><option value="1">1 ms · instant result</option><option value="10">10 ms</option><option value="100">100 ms</option><option value="1000" selected>1 second</option><option value="2000">2 seconds</option><option value="3000">3 seconds</option><option value="4000">4 seconds</option><option value="5000">5 seconds</option></select></label></div></div>
       </section>

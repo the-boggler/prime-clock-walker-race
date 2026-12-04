@@ -1,6 +1,24 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createComparison, stepComparison, comparisonTick, comparisonActiveCount, comparisonMovingCount, allVerdictsProven } from '../dist/compare-logic.js';
+import { createComparison, stepComparison, comparisonTick, comparisonActiveCount, comparisonMovingCount, allVerdictsProven, firstDrainTick, isPrimeClock, isDemonstrationPair } from '../dist/compare-logic.js';
+
+test('chosen prime and composite race uses their own first drain ticks', () => {
+  assert.equal(isPrimeClock(5), true);
+  assert.equal(isPrimeClock(9), false);
+  assert.equal(firstDrainTick(9), 3);
+  assert.equal(isDemonstrationPair(5, 9), true);
+  assert.equal(isDemonstrationPair(5, 143), false);
+  assert.equal(isDemonstrationPair(97, 13), false);
+  assert.equal(isDemonstrationPair(2, 4), false);
+
+  const races = createComparison([5, 9]);
+  for (let tick = 0; tick < 5; tick++) stepComparison(races);
+  assert.equal(races[0].firstDrain.tick, 5);
+  assert.equal(races[1].firstDrain.tick, 3);
+  assert.equal(races[1].tick, 3);
+  assert.equal(comparisonMovingCount(races), 0);
+  assert.throws(() => createComparison([5, 143]), RangeError);
+});
 
 test('prime 97 waits longer for its first drain than larger composite 143', () => {
   const races = createComparison();
