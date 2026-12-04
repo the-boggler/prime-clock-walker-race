@@ -25,7 +25,7 @@ function drawExample(n) {
     marker.className = `example-stone${stone === 0 ? ' drain' : ''}${stone === 3 ? ' home' : ''}${tick ? ' visited' : ' skipped'}`;
     marker.style.left = `${50 + 40 * Math.cos(angle)}%`;
     marker.style.top = `${50 + 40 * Math.sin(angle)}%`;
-    marker.innerHTML = `<strong>${stone}</strong>${tick ? `<small>T${tick}</small>` : ''}`;
+    marker.innerHTML = `<strong>${stone}</strong>${tick ? `<small>T${tick}</small>` : ''}${n === 9 && stone === 0 ? '<span class="example-wrap-label">9 wraps to 0</span>' : ''}`;
     marker.setAttribute('aria-hidden', 'true');
     ring.append(marker);
   }

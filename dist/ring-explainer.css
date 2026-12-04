@@ -24,6 +24,9 @@
 .example-stone.home{border:2px solid var(--gold);box-shadow:0 0 0 4px #f5d2742b,0 4px 10px #0008}
 .example-stone.skipped{border-color:#536266;background:#1d292b;color:#82938c;box-shadow:none}
 .example-stone.drain{border:2px solid var(--coral);background:#5a322e;color:#ffe1d9}
+.example-stone.visited{border:2px solid #fff0b4;background:var(--gold);color:#241b10;box-shadow:0 0 0 4px #f5d27435,0 4px 10px #0008}
+.example-stone.drain.visited{border-color:var(--coral);box-shadow:0 0 0 4px #ff8c7240,0 4px 10px #0008}
+.example-wrap-label{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);padding:3px 6px;border:1px solid #a88245;border-radius:4px;background:#302a24;color:var(--gold);font-family:'DM Mono',monospace;font-size:.61rem;line-height:1;white-space:nowrap}
 .ring-example-status{margin:5px 0 12px;color:var(--mint);font-size:1rem;font-weight:700;text-align:center}
 .composite-example .ring-example-status{color:var(--gold)}
 .ring-example-path{margin:0;padding:12px 14px;border:1px solid #455d50;border-radius:8px;background:#15241f;font-family:'DM Mono',monospace;font-size:.87rem;line-height:1.6;text-align:center;overflow-wrap:anywhere}
