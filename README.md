@@ -28,4 +28,6 @@ The comparison starts with prime 97 beside composite 143 and lets visitors pick 
 
 Beneath the animated comparison, a separate two-number test accepts any two integers up to 300 digits. It runs bounded background analysis for about two seconds per number and reports exact first drains where proven, probable primality where appropriate, or an inconclusive result. The page explains the prime-testing idea and why drawing or checking huge clocks without bounds could freeze a browser. The single-number clock remains available below for full small-clock animation or exact large-number stride inspection.
 
+At the bottom, two small ring diagrams follow walker 3. On 7 it visits every nonzero stone before draining at tick 7; on 9 it visits only 3 and 6 before draining at tick 3. The diagrams label the landing tick on each visited stone and explain why a hop drains only when it lands on zero.
+
 Playback defaults to one second per tick and offers 1 ms instant result, 10 ms, 100 ms, and two through five seconds. This changes only the timer; the landing sequence and all tick-based results stay the same. The 1 ms setting renders only the complete result while recording every landing. At 10 ms, the display may skip visual frames while recording every landing.

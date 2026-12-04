@@ -1,0 +1,38 @@
+.ring-explainer{margin:56px 0 20px;padding:28px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(140deg,#172d2b,#111d2a)}
+.ring-explainer-heading h2{margin:7px 0 10px;font-size:clamp(1.85rem,3.3vw,3rem);letter-spacing:-.04em}
+.ring-explainer-heading p{max-width:900px;margin:0;color:#c9d8ce;font-size:1rem}
+.ring-rule{display:flex;gap:18px;align-items:baseline;margin:22px 0;padding:14px 17px;border-left:3px solid var(--mint);border-radius:0 9px 9px 0;background:#21372e}
+.ring-rule strong{flex:none;color:var(--mint);font-family:'DM Mono',monospace;font-size:.85rem;letter-spacing:.08em}
+.ring-rule span{font-size:.95rem;line-height:1.5}
+.ring-rule em{font-style:normal;color:var(--mint);font-weight:700}
+.ring-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ring-example-card{min-width:0;padding:20px;border:1px solid #688754;border-radius:13px;background:#1b302b}
+.ring-example-card.composite-example{border-color:#97734e;background:#302a24}
+.ring-example-card h3{margin:5px 0 2px;font-size:1.55rem}
+.example-ring{position:relative;width:min(100%,340px);aspect-ratio:1;margin:12px auto}
+.example-orbit{position:absolute;inset:10%;border:2px dashed #627f69;border-radius:50%}
+.composite-example .example-orbit{border-color:#8a7655}
+.example-ring-center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:36%;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #5d7c65;border-radius:50%;background:#142722;text-align:center}
+.composite-example .example-ring-center{border-color:#8a7655;background:#29251e}
+.example-ring-center span{color:var(--muted);font-family:'DM Mono',monospace;font-size:.65rem;letter-spacing:.07em}
+.example-ring-center strong{color:var(--mint);font-family:'Space Grotesk',sans-serif;font-size:2rem;line-height:1}
+.composite-example .example-ring-center strong{color:var(--gold)}
+.example-ring-center small{color:var(--text);font-size:.75rem}
+.example-stone{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #607b6c;border-radius:50%;background:#254238;color:#d5f1cd;box-shadow:0 4px 10px #0008}
+.example-stone strong{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;line-height:1.1}
+.example-stone small{font-family:'DM Mono',monospace;font-size:.62rem;line-height:1}
+.example-stone.home{border:2px solid var(--gold);box-shadow:0 0 0 4px #f5d2742b,0 4px 10px #0008}
+.example-stone.skipped{border-color:#536266;background:#1d292b;color:#82938c;box-shadow:none}
+.example-stone.drain{border:2px solid var(--coral);background:#5a322e;color:#ffe1d9}
+.ring-example-status{margin:5px 0 12px;color:var(--mint);font-size:1rem;font-weight:700;text-align:center}
+.composite-example .ring-example-status{color:var(--gold)}
+.ring-example-path{margin:0;padding:12px 14px;border:1px solid #455d50;border-radius:8px;background:#15241f;font-family:'DM Mono',monospace;font-size:.87rem;line-height:1.6;text-align:center;overflow-wrap:anywhere}
+.composite-example .ring-example-path{border-color:#65563e;background:#241f1b}
+.ring-example-path strong{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em}
+.ring-example-path em{font-style:normal;color:var(--coral);font-weight:700}
+.ring-example-explanation{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.ring-example-explanation p{margin:0;color:#cad9ce;font-size:.98rem}
+.ring-example-explanation strong{color:var(--mint)}
+.ring-example-explanation p:last-child strong{color:var(--gold)}
+@media(max-width:750px){.ring-example-grid,.ring-example-explanation{grid-template-columns:1fr}.ring-rule{display:block}.ring-rule strong{display:block;margin-bottom:6px}}
+@media(max-width:500px){.ring-explainer{padding:17px}.ring-example-card{padding:15px}.example-ring{width:min(100%,300px)}.example-stone{width:42px;height:42px}.example-ring-center span{font-size:.55rem}.example-ring-center strong{font-size:1.65rem}.example-ring-center small{font-size:.65rem}}

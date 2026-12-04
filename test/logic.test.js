@@ -29,6 +29,7 @@ test('7: all walkers return on tick 7 and walker 3 has the requested path', () =
 
 test('9: walkers 3 and 6 tie first, while walker 2 continues to tick 9', () => {
   const race = runTo(9, 3);
+  assert.deepEqual(race.walkers[2].landings, [3, 6, 0]);
   assert.deepEqual(race.firstDrain, { tick: 3, winners: [3, 6] });
   assert.equal(race.walkers[1].drainTick, null);
   assert.equal(activeCount(race), 6);

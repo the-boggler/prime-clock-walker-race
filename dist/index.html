@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./comparison.css">
   <link rel="stylesheet" href="./free-comparison.css">
+  <link rel="stylesheet" href="./ring-explainer.css">
 </head>
 <body>
   <div class="page-shell">
@@ -127,11 +128,22 @@
         <div class="inspection-result"><div><span>EXACT RETURN TICK</span><strong id="return-tick">—</strong></div><p id="return-formula"></p></div>
         <div class="inspection-progress"><div class="roster-heading"><span>BOUNDED LANDINGS</span><span id="inspection-count">0 / 24</span></div><div id="inspection-landings" class="landing-sample">No landings yet.</div><div class="transport"><button id="inspect-step" class="primary-button" type="button">Next landing</button><button id="inspect-reset" type="button">Reset landings</button></div><p>Showing at most 24 landings. If the return tick is later, this is only the beginning of the path.</p></div>
       </section>
+
+      <section id="ring-explainer" class="ring-explainer" aria-labelledby="ring-explainer-title">
+        <div class="ring-explainer-heading"><span class="section-number">THE CLOCK, STEP BY STEP</span><h2 id="ring-explainer-title">Why 7 visits every nonzero stone and 9 drains early.</h2><p>Follow walker 3 on both rings. Its stride is 3 because it starts at stone 3. Tick 1 records the first landing at home; each later hop adds 3 and wraps around the ring. The small T labels show landing ticks; dim stones were skipped.</p></div>
+        <div class="ring-rule"><strong>THE HOP RULE</strong><span>Each hop adds 3 and wraps around the ring. A ghost drains only when it <em>lands</em> on 0; passing 0 on the way does not count.</span></div>
+        <div class="ring-example-grid">
+          <article class="ring-example-card prime-example"><span class="section-number">PRIME CLOCK</span><h3>7 stones</h3><div id="ring-example-7" class="example-ring" role="img" aria-label="Walker 3 visits 3, 6, 2, 5, 1, 4, then drains at 0 on tick 7"></div><p class="ring-example-status">Every nonzero stone is visited before the drain.</p><p class="ring-example-path"><strong>LANDING ORDER</strong> 3 → 6 → 2 → 5 → 1 → 4 → <em>0</em></p></article>
+          <article class="ring-example-card composite-example"><span class="section-number">COMPOSITE CLOCK</span><h3>9 stones</h3><div id="ring-example-9" class="example-ring" role="img" aria-label="Walker 3 visits 3 and 6, then drains at 0 on tick 3, skipping the other nonzero stones"></div><p class="ring-example-status">The ghost reaches 0 early and skips six stones.</p><p class="ring-example-path"><strong>LANDING ORDER</strong> 3 → 6 → <em>0</em></p></article>
+        </div>
+        <div class="ring-example-explanation"><p><strong>On 7,</strong> 3 and 7 share no factor, so adding 3 keeps finding a new stone. Walker 3 visits all six nonzero stones before landing on 0 at tick 7. Every nonzero stride does this on a prime ring.</p><p><strong>On 9,</strong> 3 and 9 share a factor. The path closes after 3 → 6 → 0, so the ghost drains at tick 3 without visiting the other six nonzero stones. That early drain reveals that 9 is composite.</p></div>
+      </section>
     </main>
     <footer><span>PRIME CLOCK / WALKER PATHS</span><span>0 IS THE DRAIN · N WRAPS TO 0</span></footer>
   </div>
   <script type="module" src="./app.js"></script>
   <script type="module" src="./comparison.js"></script>
   <script type="module" src="./free-comparison.js"></script>
+  <script type="module" src="./ring-explainer.js"></script>
 </body>
 </html>
