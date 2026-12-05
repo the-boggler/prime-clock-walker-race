@@ -89,3 +89,18 @@ test('learner Next and lab Test buttons reveal the 341 encounter',async()=>{
     el('mr-lab-last').click();assert.match(el('mr-lab-step').textContent,/32² wraps to 1/);
   }finally{delete globalThis.document;delete globalThis.Worker;}
 });
+test('homepage places the flute link under its hero, and embeds the same clock after the walker race',()=>{
+  const read=name=>readFileSync(new URL('../dist/'+name,import.meta.url),'utf8');
+  const home=read('index.html'),standalone=read('miller-rabin.html');
+  const position=id=>home.indexOf('id="'+id+'"');
+  assert.ok(position('page-title')<position('free-comparison'));
+  assert.ok(position('free-comparison')<position('ring-explainer'));
+  assert.ok(position('comparison')<position('miller-rabin'));
+  assert.ok(position('miller-rabin')<position('mr-demo-title')&&position('mr-demo-title')<position('mr-lab'));
+  const links=home.match(/id="free-comparison"[\s\S]*?<\/section>/)[0];
+  assert.match(links,/href="https:\/\/the-boggler.github.io\/bucks-horn\/needle\.html"/);
+  assert.equal((home.match(/src="\.\/mr-clock\.js"/g)||[]).length,1);
+  const ids=text=>[...text.matchAll(/id="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(new Set(ids(home)).size,ids(home).length);
+  for(const id of ids(standalone))assert.ok(ids(home).includes(id),id);
+});

@@ -35,3 +35,13 @@
 .mr-proof{line-height:1.65;padding-inline-start:1.25rem}
 .mr-proof li{margin:.55rem 0}
 @media(max-width:660px){.mr-demo-layout{grid-template-columns:1fr}.mr-intro{display:block}.mr-intro>.mr-back{display:inline-block;margin-top:1rem}}
+
+.hero-explore.beyond-clocks{margin:22px 0 0;padding:16px 18px;max-width:660px}
+.hero-explore.beyond-clocks h2{font-size:clamp(1.3rem,3vw,1.65rem);margin:5px 0}
+.hero-explore p{margin:0 0 11px;color:var(--muted);font-size:.9rem}
+.hero-explore .beyond-clocks-link{font-size:.9rem}
+.mr-home-clock{margin:0 0 55px}
+.mr-home-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin:0 0 18px}
+.mr-home-heading h2{font-size:clamp(1.8rem,4vw,3rem);margin:0 0 6px;letter-spacing:-.045em}
+.mr-home-heading p:last-child{margin:0;color:var(--muted)}
+.mr-home-clock .mr-panel h3{font-size:clamp(1.4rem,3.3vw,2rem);margin:0 0 .6rem}

@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./comparison.css">
   <link rel="stylesheet" href="./beyond-clocks.css">
   <link rel="stylesheet" href="./ring-explainer.css">
+  <link rel="stylesheet" href="./mr-clock.css?v=home-clock">
 </head>
 <body>
   <div class="page-shell">
@@ -25,7 +26,12 @@
           <p class="eyebrow">EVERY STRIDE. ONE CLOCK. ONE DRAIN.</p>
           <h1 id="page-title">A new way to <em>see prime testing.</em></h1>
           <p class="lede">Prime Clock turns the factor test into a race you can watch. On a prime clock, every walker visits every nonzero stone before reaching zero. On a composite clock, at least one drains early and reveals a factor. Choose two numbers and see the difference.</p>
-          <p style="margin:14px 0 0"><a href="./miller-rabin.html" style="color:var(--mint);text-underline-offset:4px">Try Miller–Rabin Clock Logic →</a></p>
+          <section id="free-comparison" class="beyond-clocks hero-explore" aria-labelledby="beyond-clocks-title">
+            <span class="section-number">EXPLORE BEYOND THE DRAWN CLOCKS</span>
+            <h2 id="beyond-clocks-title">More fun with primes</h2>
+            <p>Drop the Needle uses the Sieve of Eratosthenes to rule out small multiples and Miller–Rabin to check what’s left.</p>
+            <a class="beyond-clocks-link" href="https://the-boggler.github.io/bucks-horn/needle.html">Explore the Song of Eratosthenes <span aria-hidden="true">↗</span></a>
+          </section>
         </div>
         <div class="intro-index" aria-hidden="true">01 <span> / ∞</span></div>
       </section>
@@ -65,15 +71,31 @@
         <div class="control-bar compare-controls"><div class="transport"><button id="compare-start" class="primary-button" type="button">Start</button><button id="compare-pause" type="button" disabled>Pause</button><button id="compare-step" type="button">Single step</button><button id="compare-restart" type="button">Restart</button></div><div class="compare-options"><label class="speed-control" for="compare-duration">TIME / TICK <select id="compare-duration" aria-label="Comparison time per tick"><option value="1">1 ms · instant result</option><option value="10">10 ms</option><option value="100">100 ms</option><option value="1000" selected>1 second</option><option value="2000">2 seconds</option><option value="3000">3 seconds</option><option value="4000">4 seconds</option><option value="5000">5 seconds</option></select></label></div></div>
       </section>
 
-      <section id="free-comparison" class="beyond-clocks" aria-labelledby="beyond-clocks-title">
-        <span class="section-number">EXPLORE BEYOND THE DRAWN CLOCKS</span>
-        <h2 id="beyond-clocks-title">More fun with primes</h2>
-        <a class="beyond-clocks-link" href="https://the-boggler.github.io/bucks-horn/">Explore the Song of Eratosthenes <span aria-hidden="true">↗</span></a>
+      <section id="miller-rabin" class="mr-page mr-home-clock" aria-labelledby="mr-home-title">
+        <div class="mr-home-heading"><div><p class="eyebrow">SAME CLOCK. DIFFERENT MOVE.</p><h2 id="mr-home-title">Miller–Rabin Clock Logic</h2><p>Walkers add. This clock squares the current position and wraps it around the ring.</p></div><a class="mr-back" href="./miller-rabin.html">Open as a standalone page ↗</a></div>
+<section class="mr-panel" aria-labelledby="mr-demo-title"><p class="eyebrow">01 / LEARNER CLOCK</p><h3 id="mr-demo-title">Watch it one jump at a time</h3>
+<div class="transport mr-controls" aria-label="Learner presets"><button data-example="341">341 · False friend</button><button data-example="17">17 · Prime</button><button data-example="91">91 · Composite</button></div>
+<div class="mr-demo-layout"><div id="mr-demo-ring" class="mr-viz"></div><div><p id="mr-demo-setup" class="mr-math"></p><p id="mr-demo-step" class="mr-step" role="status"></p><p id="mr-demo-result" class="mr-outcome"></p><div class="transport mr-controls"><button id="mr-demo-prev">Previous</button><button id="mr-demo-next" class="primary-button">Next step</button><button id="mr-demo-reset">Reset</button></div><ol id="mr-demo-trace" class="mr-trace"></ol><details><summary>How the first landing is built</summary><p>Keep squaring and wrapping. Multiply only the selected powers, wrapping again after each multiplication.</p><ol id="mr-power" class="mr-trace"></ol></details></div></div></section>
+<section id="mr-lab" class="mr-panel" aria-labelledby="mr-lab-title"><p class="eyebrow">02 / NUMBER LAB</p><h3 id="mr-lab-title">Drop any clock size into the test</h3>
+<p>Use up to 2,048 decimal digits. Small clocks show every mark. Big clocks plot the landings to scale, with the exact numbers beside the ring. The calculation runs on your device.</p>
+<form id="mr-form"><label for="mr-number">Clock size</label><textarea id="mr-number" rows="3" maxlength="2048" spellcheck="false" inputmode="numeric" required>341</textarea>
+<div class="transport mr-controls" aria-label="Lab presets"><button data-lab="341" type="button">341</button><button data-lab="2047" type="button">2,047 · Base-2 false positive</button><button data-lab="64" type="button">20-digit prime</button><button data-lab="1279" type="button">386-digit example</button></div>
+<div class="mr-form-grid"><div><label for="mr-mode">Which bases?</label><select id="mr-mode"><option value="auto">Automatic (prove where possible)</option><option value="custom">My own bases</option><option value="random">Random bases</option></select></div><div id="mr-count-box"><label for="mr-count">Random rounds if used</label><select id="mr-count"><option>8</option><option selected>16</option><option>32</option></select></div><div id="mr-custom-box" hidden><label for="mr-custom">Bases, separated by commas or spaces</label><textarea id="mr-custom" rows="2" maxlength="65600" spellcheck="false">2</textarea></div></div>
+<div class="transport mr-controls"><button class="primary-button" type="submit">Test number</button><button id="mr-cancel" type="button" disabled>Cancel</button></div></form>
+<p id="mr-status" class="mr-outcome" role="status"></p><div id="mr-lab-results" hidden><div id="mr-rounds"></div>
+<div id="mr-lab-trace-box" class="mr-demo-layout" hidden><div id="mr-lab-ring" class="mr-viz"></div><div><p id="mr-lab-setup" class="mr-math"></p><p id="mr-lab-step" class="mr-step" role="status"></p><div class="transport mr-controls"><button id="mr-lab-prev">Previous</button><button id="mr-lab-next">Next step</button><button id="mr-lab-last">Last step</button></div><ol id="mr-lab-trace" class="mr-trace"></ol></div></div></div></section>
+<section class="mr-panel" aria-labelledby="mr-proof-title"><h3 id="mr-proof-title">What the clock can prove</h3><ul class="mr-proof">
+<li><strong>Composite:</strong> one failing base is enough. Sometimes the test also reveals a factor, but it doesn’t promise to factor every composite.</li>
+<li><strong>Proven prime:</strong> automatic mode uses a <a href="https://ceur-ws.org/Vol-1326/020-Forisek.pdf#page=3">fixed seven-base test below 2⁶⁴</a> and a <a href="https://doi.org/10.1090/mcom/3134">12-base proof</a> up to, but not including, 318665857834031151167461.</li>
+<li><strong>Probable prime:</strong> passing <var>k</var> independent random bases means a fixed composite had at most a 1 in 4<sup>k</sup> chance to fool the test. That is not the probability the number is composite. Hand-picked bases don’t get those odds.</li>
+<li><strong>Why 1 matters:</strong> on a prime clock, only 1 and <var>n</var> − 1 can square to 1. Also, a nonzero base raised to <var>n</var> − 1 must land at 1. The trace stops when it has enough evidence; a final Fermat landing, if shown, is not an extra chance to pass the strong test.</li>
+</ul></section>
       </section>
 
     </main>
   </div>
   <script type="module" src="./comparison.js"></script>
   <script type="module" src="./ring-explainer.js"></script>
+  <script type="module" src="./mr-clock.js"></script>
 </body>
 </html>
