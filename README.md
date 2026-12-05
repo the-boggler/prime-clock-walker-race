@@ -27,3 +27,7 @@ The page ends with a "More fun with primes" card linking to [Buck’s Horn](http
 Immediately after the introduction, two small ring diagrams follow walker 3. At rest, the visited route is yellow: all seven stones on 7, and only 3, 6, and the drain at 0 on 9 (where a landing at 9 wraps). A large Play Journey button beneath the rings runs both journeys on shared one-second ticks, lighting each visited stone green as walker 3 lands, then looping after the 7-clock ghost drains. The diagrams label each landing tick and explain why a hop drains only when it lands on zero.
 
 Playback defaults to one second per tick and offers 1 ms instant result, 10 ms, 100 ms, and two through five seconds. This changes only the timer; the landing sequence and all tick-based results stay the same. The 1 ms setting renders only the complete result while recording every landing. At 10 ms, the display may skip visual frames while recording every landing.
+
+## Miller–Rabin Clock Logic
+
+The [multiplication clock](https://the-boggler.github.io/prime-clock-walker-race/miller-rabin.html) includes step-by-step learner presets and a worker-backed lab for decimal inputs up to 2,048 digits. The lab distinguishes exact primality, probable primality, and passes for hand-picked bases. Large rings plot exact residues at approximate angles rather than allocating a mark for every integer.

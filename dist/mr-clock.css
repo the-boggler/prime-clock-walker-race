@@ -1,0 +1,37 @@
+.mr-page [hidden]{display:none!important}
+.mr-page .page-shell{max-width:1120px}
+.mr-page .eyebrow{margin-bottom:.7rem}
+.mr-intro{align-items:end}
+.mr-back,.mr-proof a{color:var(--mint);text-underline-offset:.24em}
+.topbar .mr-back{margin-left:auto}
+.mr-panel{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:clamp(16px,3vw,30px);margin:0 0 22px;min-width:0}
+.mr-panel h2{font-size:clamp(1.5rem,3.4vw,2.15rem);margin-bottom:.6rem}
+.mr-panel p,.mr-proof{color:var(--muted);overflow-wrap:anywhere}
+.mr-demo-layout{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,1.15fr);gap:clamp(14px,3vw,34px);align-items:start;margin-top:12px}
+.mr-viz{min-width:0}
+.mr-ring{display:block;width:min(100%,365px);margin:auto}
+.mr-ring .orbit,.mr-ring .mark{fill:none;stroke:#607e8e}
+.mr-ring .mark{opacity:.5}
+.mr-ring .path{fill:none;stroke:var(--gold);stroke-width:2}
+.mr-ring text{fill:var(--text);font:12px ui-monospace,monospace;text-anchor:middle}
+.mr-ring .mute{fill:var(--muted);font-size:10px}
+.mr-ring .pin{fill:var(--mint);stroke:#141e1b;stroke-width:2}
+.mr-ring .alarm,.mr-ring .drain{fill:var(--coral)}
+.mr-controls{margin:12px 0;gap:7px}
+.mr-controls button[aria-pressed="true"]{border-color:var(--mint);color:var(--mint)}
+.mr-math,.mr-trace{font:.88rem/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.mr-step{color:var(--text)!important}
+.mr-outcome:not(:empty){padding:11px 13px;background:#172832;border-left:3px solid var(--mint);border-radius:0 8px 8px 0}
+.mr-outcome[data-kind="composite"]{border-color:var(--coral)}
+.mr-outcome[data-kind="probable"],.mr-outcome[data-kind="passes"]{border-color:var(--gold)}
+.mr-trace{max-height:18rem;overflow:auto;padding-inline-start:2rem}
+.mr-trace li{padding:.25rem .2rem}
+.mr-trace li[aria-current]{color:var(--mint)}
+#mr-form label{display:block;margin:.6rem 0 .35rem;font-weight:700}
+#mr-form textarea,#mr-form select{width:100%;min-width:0;background:#0d1721;color:var(--text);border:1px solid #526879;border-radius:8px;padding:10px;font:inherit}
+#mr-form textarea{font-family:ui-monospace,monospace;resize:vertical}
+.mr-form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+#mr-rounds button{max-width:100%;overflow-wrap:anywhere}
+.mr-proof{line-height:1.65;padding-inline-start:1.25rem}
+.mr-proof li{margin:.55rem 0}
+@media(max-width:660px){.mr-demo-layout{grid-template-columns:1fr}.mr-intro{display:block}.mr-intro>.mr-back{display:inline-block;margin-top:1rem}}
