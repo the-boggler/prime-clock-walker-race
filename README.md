@@ -1,5 +1,7 @@
 # Prime Clock: Walker Paths
 
+Created by [William Reed Buckley Mower](https://buildwithbuckley.com/).
+
 A standalone static experiment in modular arithmetic. Every nonzero stone gets a walker whose stride equals its home number. Its dim ghost begins at that home stone. Tick 1 records its home stone as the first landing, and later ticks move it by its stride. Landing on zero drains it.
 
 ## Run locally
